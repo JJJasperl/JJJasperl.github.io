@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+
+const projects = (await getCollection('projects'))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0))
+  .slice(0, 3);
+---
+
+<BaseLayout description="Jasper's selected work in software, systems, and creative technology.">
+  <section class="grid min-h-[50vh] content-start gap-10 pt-10 sm:pt-20">
+    <p class="font-display text-xs uppercase tracking-[0.16em] text-ink/60 dark:text-cloud/60">Selected work · 2024—now</p>
+    <h1 class="max-w-5xl text-5xl font-medium leading-[0.98] tracking-[-0.065em] sm:text-7xl lg:text-8xl">I build useful digital things with care for the system underneath.</h1>
+    <p class="max-w-xl text-lg leading-8 text-ink/70 dark:text-cloud/70">A growing collection of software, visual computing, and product experiments. This site is intentionally quiet so the work can speak.</p>
+  </section>
+
+  <section class="mt-20 sm:mt-32">
+    <div class="mb-7 flex items-end justify-between border-b border-ink pb-4 dark:border-cloud">
+      <h2 class="text-xl font-medium tracking-[-0.03em]">Featured projects</h2>
+      <a class="font-display text-xs uppercase tracking-wide hover:text-accent" href="/projects/">View all ↗</a>
+    </div>
+    <div>
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>

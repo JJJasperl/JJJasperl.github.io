@@ -1,0 +1,21 @@
+---
+import ThemeToggle from './ThemeToggle';
+
+const currentPath = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects/', label: 'Projects' },
+];
+---
+
+<header class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+  <a href="/" class="font-display text-sm font-medium tracking-tight hover:text-accent" aria-label="Jasper home">JJ.</a>
+  <nav aria-label="Primary navigation" class="flex items-center gap-5 text-sm">
+    {links.map((link) => (
+      <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined} class:list={['transition-colors hover:text-accent', currentPath === link.href && 'text-accent']}>
+        {link.label}
+      </a>
+    ))}
+    <ThemeToggle client:load />
+  </nav>
+</header>

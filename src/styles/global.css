@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink transition-colors duration-200 dark:bg-night dark:text-cloud;
+  }
+}
+
+@layer utilities {
+  .prose-case {
+    @apply text-[1.0625rem] leading-8 text-ink/80 dark:text-cloud/80;
+  }
+
+  .prose-case h2 {
+    @apply mt-14 text-2xl font-medium tracking-[-0.04em] text-ink dark:text-cloud;
+  }
+
+  .prose-case p,
+  .prose-case ul,
+  .prose-case ol {
+    @apply mt-5;
+  }
+
+  .prose-case blockquote {
+    @apply my-8 border-l-2 border-accent pl-5 italic text-ink/70 dark:text-cloud/70;
+  }
+
+  .prose-case a {
+    @apply underline decoration-accent underline-offset-4 hover:text-accent;
+  }
+}

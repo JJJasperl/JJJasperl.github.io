@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Footer from '../components/site/Footer.astro';
+import Header from '../components/site/Header.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Jasper — software, systems, and experiments',
+  description = 'Selected work by Jasper.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="bg-paper text-ink dark:bg-night dark:text-cloud">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <script is:inline>
+      const storedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', storedTheme ? storedTheme === 'dark' : prefersDark);
+    </script>
+  </head>
+  <body class="min-h-screen antialiased selection:bg-accent selection:text-night">
+    <Header />
+    <main class="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-16">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const slug = project.id.replace(/\.mdx$/, '');
+const projectYear = data.date?.getFullYear() ?? 'TBD';
+---
+
+<article class="group grid gap-5 border-t border-ink/15 py-7 first:border-t-0 dark:border-cloud/15 sm:grid-cols-[11rem_1fr_auto] sm:gap-8">
+  <a class="block overflow-hidden rounded-sm border border-ink/10 bg-mist dark:border-cloud/10 dark:bg-cloud/5" href={`/projects/${slug}/`} aria-label={`Read ${data.title}`}>
+    <img src={data.cover} alt="" class="aspect-[16/10] h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" />
+  </a>
+  <div>
+    <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-xs uppercase tracking-wide text-ink/55 dark:text-cloud/55">
+      <span>{data.status}</span>
+      <span aria-hidden="true">/</span>
+      {data.date ? <time datetime={data.date.toISOString()}>{projectYear}</time> : <span>{projectYear}</span>}
+    </div>
+    <h2 class="text-2xl font-medium tracking-[-0.035em] sm:text-3xl"><a class="transition-colors group-hover:text-accent" href={`/projects/${slug}/`}>{data.title}</a></h2>
+    <p class="mt-2 max-w-2xl leading-7 text-ink/70 dark:text-cloud/70">{data.summary}</p>
+    <ul class="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+      {data.tags.map((tag) => <li class="rounded-full bg-ink/5 px-2.5 py-1 font-display text-[11px] dark:bg-cloud/10">{tag}</li>)}
+    </ul>
+  </div>
+  <a href={`/projects/${slug}/`} class="self-start font-display text-xs uppercase tracking-wide text-ink/65 transition-colors hover:text-accent dark:text-cloud/65">Read case study ↗</a>
+</article>
