@@ -2,9 +2,15 @@
 
 ## 1. Visual direction
 
-The site uses a quiet editorial portfolio language: warm paper surfaces, near-black ink, restrained fluorescent accent, large tightly tracked headlines, and compact monospaced metadata. It should feel considered, direct, and technically literate.
+The site uses an evergreen personal-index language: one decisive photograph, a compact information rail, open editorial spacing, and concise records. It should feel personal, calm, technically literate, and deliberately selective.
 
-The work is the visual focus. Navigation and framing elements stay minimal. Distinction comes from typography, rhythm, imagery, and precise interaction rather than ornamental cards or gradients.
+The visual system remains quiet, but the page is no longer work-first. Projects, places, interests, and practices share the same hierarchy. Distinction comes from real photography, asymmetric composition, type scale, and the contrast between spacious media and dense indexes.
+
+Design dials for the homepage:
+
+- Design variance: 7/10
+- Motion intensity: 3/10
+- Visual density: 4/10
 
 ## 2. Design tokens
 
@@ -15,116 +21,116 @@ The canonical implementation lives in `tailwind.config.mjs`.
 | Token | Value | Role |
 |---|---:|---|
 | `paper` | `#f5f3ed` | Light background |
-| `ink` | `#171715` | Light-theme text and strong borders |
+| `ink` | `#171715` | Light-theme text and strong rules |
 | `night` | `#121210` | Dark background |
 | `cloud` | `#f2f0e9` | Dark-theme text |
-| `mist` | `#e8e5dc` | Quiet media and placeholder surface |
-| `accent` | `#d9ff41` | High-signal interaction and selection color |
+| `mist` | `#e8e5dc` | Quiet media and honest empty states |
+| `accent` | `#d9ff41` | Focus, selection, and high-signal interaction |
 
-Use the accent sparingly for active navigation, links, focus, selection, and one or two important moments per view. Do not introduce competing accent colors without updating this document.
+Use the accent sparingly. It marks focus, active navigation, selection, and one important interaction per view. Do not introduce a competing accent without updating this document.
 
 ### Typography
 
-- Primary sans: Inter, with system fallbacks.
-- Display/metadata mono: DM Mono, with monospace fallbacks.
-- Hero headings: large sans, medium weight, tight line-height around `0.98`, negative tracking.
-- Section headings: restrained sans, medium weight, modest negative tracking.
-- Metadata: DM Mono, small uppercase, generous letter spacing.
-- Body copy: comfortable `1rem–1.125rem`, line-height around `1.7–1.8`, limited measure.
+- Primary sans: self-hosted Archivo Variable with system fallbacks.
+- Data and compact metadata: the system monospace stack.
+- Display type stays below `6rem`, uses tracking no tighter than `-0.04em`, and relies on weight and scale rather than decorative italics.
+- Body copy stays around `1rem-1.125rem`, line-height `1.6-1.75`, and a readable maximum measure.
+- Monospace is reserved for dates, measurements, statuses, and compact navigation data.
 
-Typography should create hierarchy before color, borders, or containers are added.
+Typography creates hierarchy before borders or containers are added.
 
 ## 3. Layout and spacing
 
 - Main content width: `max-w-6xl`.
-- Page gutters: `1.25rem` mobile, `2rem` from small screens upward.
-- Use generous vertical separation between narrative sections.
-- Align content to a consistent grid; asymmetry is welcome when it strengthens hierarchy.
-- Prefer open sections separated by spacing or a single rule. Avoid placing every section inside a card.
-- Project lists should read like an editorial index, not a dashboard grid.
+- Page gutters: `1.25rem` on mobile and `2rem` from small screens upward.
+- The homepage opens with an asymmetric media and index composition.
+- Multi-column sections collapse to a strict single reading column below `768px`.
+- Sections use distinct layout families rather than repeating cards or alternating image-text rows.
+- Use generous separation between major subjects and tighter spacing inside a record.
 
 ## 4. Shape, borders, and depth
 
-- Default radius is minimal: `rounded-sm` for media; pills are reserved for small tags and controls.
-- Borders are fine, low-contrast rules using ink/cloud opacity.
-- Avoid card nesting, floating glass panels, thick shadows, and decorative outlines.
-- Depth should primarily come from imagery, spacing, and overlap—not box shadows.
+- Media and content surfaces use minimal radius, normally `rounded-sm` or square.
+- Fine rules separate real records. Avoid wrapping every section in a card.
+- Empty states are flat, clearly labeled surfaces. They never imitate screenshots, maps, or data.
+- Avoid glass panels, thick shadows, decorative outlines, and nested containers.
 
-## 5. Components
+## 5. Homepage patterns
 
-### Header
+### Personal Index hero
 
-- Compact wordmark at left, short navigation at right.
-- Single desktop line and uncomplicated mobile behavior.
-- Active state uses the accent; hover does not shift layout.
+- A real portrait or personal photograph leads the first viewport.
+- The text stack contains Jasper's name and one short description.
+- A compact index links to Projects, Places, Interests, and Practices.
+- Index hover and focus states communicate selection without moving the layout.
 
-### Hero
+### Projects
 
-- Clear positioning statement, ideally no more than two lines on desktop.
-- Supporting copy stays under roughly 25 words when possible.
-- No decorative badge, fake status, scroll prompt, or generic CTA pair.
+- Project entries prioritize title, concise summary, status, and one verified area of focus.
+- Draft covers are rendered as explicit media-pending states instead of decorative SVG substitutes.
+- Repository links are optional because private projects may still have public case studies.
 
-### Project index and cards
+### Places
 
-- Each entry must prioritize title, role/status, year, summary, and a strong image.
-- Tags are secondary metadata, not decorative color chips.
-- The whole structure should remain scannable without turning every entry into a floating panel.
+- Places eventually use real travel photographs, a location, a year, and a short caption.
+- Never show real-time location or infer a place from image metadata.
+- Until photographs are selected, show one honest empty state rather than stock travel imagery.
 
-### Case studies
+### Interests and practices
 
-- Lead with problem, role, and outcome.
-- Use full-width media selectively to create rhythm.
-- Metrics must be truthful and contextualized.
-- Long-form text uses the `.prose-case` rhythm and limited line length.
+- Interests are selective and optional. A missing music list disappears cleanly.
+- Practices favor structured records such as topics, routines, distances, and verified personal records.
+- Do not invent preferences, listening history, training numbers, or progress indicators.
 
 ## 6. Motion and interaction
 
-- Motion is subtle by default and should communicate state, continuity, or spatial relationship.
-- Small hover scale on project imagery is acceptable; avoid scaling text or moving layout.
-- Use transforms and opacity for animation whenever possible.
-- Complex scroll animation requires a clear narrative reason.
-- Nonessential motion must be disabled or reduced under `prefers-reduced-motion`.
-- Animations must not delay navigation or block input.
+- Motion is limited to hover, focus, theme changes, and future media selection.
+- Do not add scroll hijacking, parallax, marquees, cursor effects, or automatic carousels.
+- Animate only transform and opacity when motion is necessary.
+- Nonessential motion is disabled under `prefers-reduced-motion`.
 
 ## 7. Responsive behavior
 
-- Design mobile-first; do not merely shrink desktop composition.
-- Headlines must preserve readable line breaks without overflow.
-- Multi-column project rows collapse into a clear vertical reading order.
-- Touch targets should be at least 44px when controls are icon-only or compact.
-- Navigation, project metadata, and external links must remain understandable without hover.
+- The first viewport must remain legible without horizontal overflow.
+- The portrait uses a wide crop on mobile and a taller crop on desktop.
+- Index rows retain at least 44px touch targets and never depend on hover.
+- Project metadata and external links remain understandable on narrow screens.
 
 ## 8. Accessibility
 
-- Maintain WCAG AA text contrast in both themes.
-- Use semantic landmarks and heading order.
-- Provide visible keyboard focus distinct from hover.
-- Decorative images use empty alt text; project imagery needs useful alt text when it conveys information.
-- Theme controls expose an accurate accessible name and state.
-- Never rely on accent color alone to communicate status.
+- Maintain WCAG AA contrast in both themes.
+- Use semantic landmarks, ordered headings, and descriptive links.
+- Provide a visible focus treatment distinct from hover.
+- Personal and project imagery uses meaningful alt text when it conveys information.
+- Theme controls expose an accurate name and visible state.
+- Never use accent color as the only indication of selection or status.
 
-## 9. Anti-patterns
+## 9. Content and privacy
+
+- The public site does not host Jasper's resume. LinkedIn carries professional history.
+- Private repositories may be described only at an author-approved level of abstraction.
+- Travel data is historical and intentionally selected, never live.
+- Music and training modules render only supplied public entries.
+- Every project claim, metric, image, link, place, and personal datum must be real.
+
+## 10. Anti-patterns
 
 Do not introduce:
 
-- Purple/blue AI gradients or gratuitous glassmorphism.
-- Bento grids without content-driven justification.
-- Large rounded cards wrapping every section.
-- Card-inside-card layouts.
-- Decorative emoji or hand-drawn icons in place of a coherent icon set.
-- Fake product screenshots, fake logos, invented metrics, or placeholder testimonials.
-- Excessive reveal animations, cursor effects, particle backgrounds, or scroll hijacking.
-- Multiple unrelated typefaces, accent colors, or radius systems.
-- Generic copy such as “crafting digital experiences” without evidence.
+- Recruiting language, resume CTAs, or fake availability status.
+- Timeline structures that imply frequent publishing.
+- Equal card grids used only to fill space.
+- Fake maps, fake screenshots, invented metrics, or generated personal memories.
+- Gradient text, gratuitous glass, particles, 3D scenes, or excessive reveal animation.
+- Decorative section numbers, status dots, scroll prompts, or poetic micro-labels.
+- Multiple accent colors, unrelated typefaces, or inconsistent radius systems.
 
-## 10. Pre-delivery checklist
+## 11. Pre-delivery checklist
 
-- Content hierarchy is understandable without animation.
-- The page has one clear primary focus.
-- Typography, spacing, color, and shape follow this system.
+- The first screen reads as a personal index rather than a recruiting portfolio.
+- The page remains credible when Places, Interests, or Practices have no entries.
 - Light and dark themes have equivalent hierarchy and contrast.
 - Mobile, tablet, and desktop layouts have been visually checked.
-- Focus, hover, loading, empty, error, and overflow states have been considered where applicable.
-- Motion is purposeful, performant, interruptible where interactive, and reduced-motion safe.
-- Project claims, links, imagery, and metrics are real.
-
+- Focus, hover, empty, missing-link, long-title, and overflow states have been checked.
+- All visible copy is concise, grammatical, and free of invented facts.
+- Published media and personal data have explicit author approval.

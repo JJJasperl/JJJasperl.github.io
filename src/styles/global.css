@@ -4,15 +4,58 @@
 
 :root {
   color-scheme: light;
+  --scroll-thumb: #171715;
 }
 
 :root.dark {
   color-scheme: dark;
+  --scroll-thumb: #f2f0e9;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-paper text-ink transition-colors duration-200 dark:bg-night dark:text-cloud;
+    @apply bg-paper font-sans text-ink transition-colors duration-200 dark:bg-night dark:text-cloud;
+    caret-color: #d9ff41;
+  }
+
+  * {
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #171715;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #d9ff41;
+  }
+
+  .dark :focus-visible {
+    outline-color: #f2f0e9;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }
 
@@ -36,6 +79,6 @@
   }
 
   .prose-case a {
-    @apply underline decoration-accent underline-offset-4 hover:text-accent;
+    @apply underline decoration-accent underline-offset-4 hover:decoration-2 dark:hover:text-accent;
   }
 }

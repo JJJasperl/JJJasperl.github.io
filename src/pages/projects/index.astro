@@ -6,11 +6,10 @@ import ProjectCard from '../../components/projects/ProjectCard.astro';
 const projects = (await getCollection('projects')).sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
 ---
 
-<BaseLayout title="Projects — Jasper" description="Selected project case studies by Jasper.">
+<BaseLayout title="Projects | Jasper Liu" description="Selected project stories by Jasper Liu.">
   <section class="max-w-3xl">
-    <p class="font-display text-xs uppercase tracking-[0.16em] text-ink/60 dark:text-cloud/60">Archive</p>
-    <h1 class="mt-4 text-5xl font-medium tracking-[-0.06em] sm:text-7xl">Projects</h1>
-    <p class="mt-6 text-lg leading-8 text-ink/70 dark:text-cloud/70">Selected work across product engineering, AI, and visual computing. Each page records the thinking behind the implementation—not just the final interface.</p>
+    <h1 class="text-5xl font-medium tracking-[-0.04em] sm:text-7xl">Projects</h1>
+    <p class="mt-6 text-lg leading-8 text-ink/70 dark:text-cloud/70">Selected work across product engineering, AI, and visual computing. Each page records the thinking behind the implementation, not just the final interface.</p>
   </section>
   <section class="mt-16">
     {projects.map((project) => <ProjectCard project={project} />)}

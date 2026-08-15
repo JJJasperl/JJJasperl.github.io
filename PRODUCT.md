@@ -2,33 +2,35 @@
 
 ## Purpose
 
-Jasper's personal website presents selected work in software engineering, systems, AI, visual computing, and product experimentation. It should help a visitor quickly understand what Jasper builds, how he thinks, and where to explore the work in greater depth.
+Jasper's website is a personal public space for sharing selected projects, places, interests, and long-running practices. It is not a resume or a recruiting funnel. It should let a visitor understand what Jasper chooses to make, notice, and keep returning to without requiring frequent publishing.
 
 ## Primary audiences
 
-- Recruiters and hiring managers evaluating technical range and product judgment.
-- Engineers and potential collaborators looking for implementation depth.
-- Designers, founders, and creative technologists interested in the intersection of systems and interface craft.
+- Engineers interested in the decisions and systems behind Jasper's projects.
+- Creative collaborators interested in technology, visual work, and shared experiments.
+- Friends and curious visitors exploring Jasper's projects, photographs, and interests.
 
 ## Core visitor jobs
 
-1. Understand Jasper's positioning within the first screen.
-2. Scan a small set of high-signal projects.
-3. Open a case study and understand the problem, role, decisions, implementation, and outcome.
-4. Find Jasper's GitHub and contact paths without friction.
+1. Get a clear sense of Jasper as a person from the first screen.
+2. Explore a small set of project stories, including work whose repositories are private.
+3. Browse travel photographs and short place records when they are available.
+4. Discover selectively shared interests, learning, and training records.
+5. Find GitHub and LinkedIn without the site behaving like a job application.
 
 ## Product principles
 
-- Work first: projects and evidence matter more than self-promotional copy.
-- Substance over spectacle: interaction should clarify hierarchy or reward attention.
-- Concise but specific: prefer concrete decisions, constraints, and outcomes over generic claims.
-- Technically credible: project pages should expose systems thinking and implementation detail.
-- Fast and accessible: the site should remain lightweight, responsive, keyboard-friendly, and readable.
+- Personal before promotional: share lived interests and decisions instead of selling a professional profile.
+- Photo-led and concise: prefer real images, captions, lists, and verified data over long essays.
+- Evergreen by default: the site should still feel current after several months without an update.
+- Selective privacy: music, fitness, location, and private-project details appear only when Jasper explicitly chooses to publish them.
+- Honest incompleteness: missing media or unverified facts use a clear empty state or TODO instead of invented content.
+- Fast and accessible: the site remains lightweight, responsive, keyboard-friendly, and readable in both themes.
 
 ## Success criteria
 
-- A new visitor can describe Jasper's focus after viewing the homepage.
-- Featured projects communicate variety without feeling unfocused.
-- Every case study contains clear evidence of Jasper's contribution.
-- The interface feels distinctive and intentional without competing with the work.
-
+- A visitor can describe the site as Jasper's personal index, not a recruiting portfolio.
+- Projects, places, interests, and practices are easy to distinguish and explore.
+- The homepage works with a small amount of content and grows without a structural redesign.
+- No private repository detail, resume document, location history, music history, or fitness metric is published accidentally.
+- Real imagery and specific content carry the experience without decorative effects competing for attention.

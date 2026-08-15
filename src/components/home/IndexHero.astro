@@ -1,0 +1,36 @@
+---
+const indexItems = [
+  { label: 'Projects', description: 'Things I have made', href: '#projects' },
+  { label: 'Places', description: 'Photographs from somewhere I have been', href: '#places' },
+  { label: 'Interests', description: 'A selective public list', href: '#interests' },
+  { label: 'Practices', description: 'Learning and training records', href: '#practices' },
+];
+---
+
+<section class="grid border-b border-ink/15 pb-12 dark:border-cloud/15 lg:min-h-[calc(100dvh-9rem)] lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)] lg:gap-10 lg:pb-16" aria-labelledby="home-title">
+  <figure class="aspect-[16/10] overflow-hidden bg-mist dark:bg-cloud/5 sm:aspect-[16/8] lg:aspect-auto lg:min-h-[36rem]">
+    <img
+      src="/legacy/img/prof_pic.jpg"
+      alt="Portrait of Jasper Liu outdoors"
+      class="h-full w-full object-cover object-[50%_44%]"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </figure>
+
+  <div class="flex flex-col justify-between pt-8 lg:pt-2">
+    <div>
+      <h1 id="home-title" class="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl">Jasper Liu</h1>
+      <p class="mt-6 max-w-sm text-lg leading-7 text-ink/70 dark:text-cloud/70">Projects, places, and a few things I keep returning to.</p>
+    </div>
+
+    <nav class="mt-12 border-t border-ink dark:border-cloud" aria-label="Explore Jasper's personal index">
+      {indexItems.map((item) => (
+        <a class="group grid min-h-14 grid-cols-[7.5rem_1fr] items-center gap-4 border-b border-ink/20 py-3 transition-colors hover:bg-accent hover:text-night dark:border-cloud/20 dark:hover:text-night sm:grid-cols-[8.5rem_1fr]" href={item.href}>
+          <span class="pl-2 font-medium sm:pl-3">{item.label}</span>
+          <span class="pr-2 text-sm text-ink/60 transition-colors group-hover:text-night dark:text-cloud/60 dark:group-hover:text-night sm:pr-3">{item.description}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>

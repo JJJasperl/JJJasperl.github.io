@@ -3,5 +3,6 @@ dist/
 .astro/
 .pnpm-store/
 .codex-tmp/
+.impeccable/review/
 tmp/
 .DS_Store

@@ -13,8 +13,8 @@ export default {
         accent: '#d9ff41',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"DM Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Archivo Variable"', '"Helvetica Neue"', 'Arial', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"SFMono-Regular"', 'Consolas', '"Liberation Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },

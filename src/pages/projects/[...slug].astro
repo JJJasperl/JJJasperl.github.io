@@ -11,27 +11,33 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { data } = project;
 const projectYear = data.date?.getFullYear() ?? 'TBD';
+const isPlaceholderCover = data.cover.startsWith('/covers/');
+const visibleTags = data.tags.filter((tag: string) => !tag.startsWith('TODO'));
 ---
 
-<BaseLayout title={`${data.title} — Jasper`} description={data.summary}>
+<BaseLayout title={`${data.title} | Jasper Liu`} description={data.summary}>
   <article>
-    <a href="/projects/" class="font-display text-xs uppercase tracking-wide text-ink/60 hover:text-accent dark:text-cloud/60">← All projects</a>
+    <a href="/projects/" class="font-display text-xs uppercase tracking-wide text-ink/65 underline-offset-4 hover:underline hover:decoration-accent dark:text-cloud/60 dark:hover:text-accent">All projects</a>
     <header class="mt-10 grid gap-10 border-b border-ink pb-12 dark:border-cloud lg:grid-cols-[minmax(0,1fr)_15rem]">
       <div>
         <p class="font-display text-xs uppercase tracking-[0.16em] text-ink/60 dark:text-cloud/60">{data.status} · {projectYear}</p>
-        <h1 class="mt-4 max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-7xl">{data.title}</h1>
+        <h1 class="mt-4 max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.04em] sm:text-7xl">{data.title}</h1>
         <p class="mt-7 max-w-2xl text-lg leading-8 text-ink/70 dark:text-cloud/70">{data.summary}</p>
       </div>
       <dl class="grid content-start gap-5 text-sm">
-        <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/55 dark:text-cloud/55">Role</dt><dd class="mt-1">{data.role}</dd></div>
-        <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/55 dark:text-cloud/55">Focus</dt><dd class="mt-1">{data.tags.join(' · ')}</dd></div>
-        {(data.repository || data.demo) && <div class="flex gap-4 pt-1">{data.repository && <a class="underline decoration-accent underline-offset-4 hover:text-accent" href={data.repository} rel="noreferrer" target="_blank">Repository ↗</a>}{data.demo && <a class="underline decoration-accent underline-offset-4 hover:text-accent" href={data.demo} rel="noreferrer" target="_blank">Demo ↗</a>}</div>}
+        <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/65 dark:text-cloud/55">Role</dt><dd class="mt-1">{data.role}</dd></div>
+        <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/65 dark:text-cloud/55">Focus</dt><dd class="mt-1">{visibleTags.join(' · ')}</dd></div>
+        {(data.repository || data.demo) && <div class="flex gap-4 pt-1">{data.repository && <a class="underline decoration-accent underline-offset-4 hover:decoration-2 dark:hover:text-accent" href={data.repository} rel="noreferrer" target="_blank">Repository</a>}{data.demo && <a class="underline decoration-accent underline-offset-4 hover:decoration-2 dark:hover:text-accent" href={data.demo} rel="noreferrer" target="_blank">Demo</a>}</div>}
       </dl>
     </header>
 
-    <img src={data.cover} alt="" class="mt-10 aspect-[16/8] w-full rounded-sm border border-ink/10 bg-mist object-cover dark:border-cloud/10 dark:bg-cloud/5" />
+    {isPlaceholderCover ? (
+      <div class="mt-10 flex aspect-[16/8] w-full items-end rounded-sm bg-mist p-6 font-display text-xs uppercase tracking-wide text-ink/65 dark:bg-cloud/5 dark:text-cloud/55">Project image pending</div>
+    ) : (
+      <img src={data.cover} alt={`Preview of ${data.title}`} class="mt-10 aspect-[16/8] w-full rounded-sm bg-mist object-cover dark:bg-cloud/5" />
+    )}
 
-    {data.metrics.length > 0 && <dl class="my-12 grid gap-6 border-y border-ink/15 py-6 sm:grid-cols-3 dark:border-cloud/15">{data.metrics.map((metric) => <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/55 dark:text-cloud/55">{metric.label}</dt><dd class="mt-2 text-2xl font-medium tracking-[-0.04em]">{metric.value}</dd></div>)}</dl>}
+    {data.metrics.length > 0 && <dl class="my-12 grid gap-6 border-y border-ink/15 py-6 sm:grid-cols-3 dark:border-cloud/15">{data.metrics.map((metric) => <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/65 dark:text-cloud/55">{metric.label}</dt><dd class="mt-2 text-2xl font-medium tracking-[-0.04em]">{metric.value}</dd></div>)}</dl>}
 
     <div class="prose-case mt-14 max-w-3xl"><Content /></div>
   </article>

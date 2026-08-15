@@ -15,7 +15,7 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" onClick={toggleTheme} className="rounded-full border border-ink/15 px-2.5 py-1 font-display text-[11px] uppercase tracking-wide transition-colors hover:border-accent hover:text-accent dark:border-cloud/20" aria-label="Toggle colour theme">
+    <button type="button" onClick={toggleTheme} className="rounded-full border border-ink/15 px-2.5 py-1 font-display text-[11px] uppercase tracking-wide transition-colors hover:border-accent hover:bg-accent hover:text-night dark:border-cloud/20" aria-label="Toggle colour theme">
       {isDark ? 'Light' : 'Dark'}
     </button>
   );
