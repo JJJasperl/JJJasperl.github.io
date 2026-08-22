@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
+import DottedMap from 'dotted-map';
 import IndexHero from '../components/home/IndexHero.astro';
+import TravelMap from '../components/home/TravelMap';
+import { travelPlaces } from '../data/travel';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('projects'))
@@ -9,56 +12,86 @@ const projects = (await getCollection('projects'))
   .slice(0, 3);
 
 const projectFocus = (tags: string[]) => tags.filter((tag) => !tag.startsWith('TODO')).slice(0, 2).join(', ');
+
+const createMapSource = (palette: { ocean: string; land: string; marker: string }) => {
+  const map = new DottedMap({
+    height: 52,
+    grid: 'diagonal',
+    projection: { name: 'robinson' },
+  });
+
+  for (const place of travelPlaces) {
+    map.addPin({
+      lat: place.latitude,
+      lng: place.longitude,
+      svgOptions: { color: palette.marker, radius: 0.55 },
+      data: { id: place.id },
+    });
+  }
+
+  const svg = map.getSVG({
+    radius: 0.24,
+    color: palette.land,
+    shape: 'circle',
+    backgroundColor: palette.ocean,
+  });
+
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+};
+
+const lightMapSource = createMapSource({ ocean: '#aebfc0', land: '#fff3df', marker: '#bd6544' });
+const darkMapSource = createMapSource({ ocean: '#263238', land: '#c8bead', marker: '#d77b58' });
 ---
 
-<BaseLayout description="Projects, places, interests, and practices shared by Jasper Liu.">
+<BaseLayout ambient description="Projects, places, interests, and practices shared by Jasper Liu.">
   <IndexHero />
 
   <section id="projects" class="scroll-mt-24 pt-24 sm:pt-32" aria-labelledby="projects-title">
-    <div class="border-b border-ink pb-6 dark:border-cloud">
-      <h2 id="projects-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Projects</h2>
-      <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">Selected things I have made, including work that cannot be fully represented by a public repository.</p>
-    </div>
+    <div class="rounded-3xl border border-ink/10 bg-surface/85 p-6 shadow-[0_24px_70px_rgba(66,55,42,0.12)] backdrop-blur-sm dark:border-cloud/10 dark:bg-cloud/5 sm:p-10">
+      <div class="border-b border-ink pb-6 dark:border-cloud">
+        <h2 id="projects-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Projects</h2>
+        <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">Selected things I have made, including work that cannot be fully represented by a public repository.</p>
+      </div>
 
-    <div>
-      {projects.map((project) => {
-        const slug = project.id.replace(/\.mdx$/, '');
-        return (
-          <article class="border-b border-ink/15 dark:border-cloud/15">
-            <a class="group grid gap-4 py-8 sm:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.4fr)_9rem] sm:items-start sm:gap-8" href={`/projects/${slug}/`}>
-              <h3 class="text-2xl font-medium tracking-[-0.025em] underline-offset-4 group-hover:underline group-hover:decoration-accent sm:text-3xl">{project.data.title}</h3>
-              <p class="max-w-2xl leading-7 text-ink/70 dark:text-cloud/70">{project.data.summary}</p>
-              <div class="font-display text-xs uppercase leading-5 tracking-wide text-ink/65 dark:text-cloud/55 sm:text-right">
-                <p>{project.data.status.replace('-', ' ')}</p>
-                <p>{projectFocus(project.data.tags)}</p>
-              </div>
-            </a>
-          </article>
-        );
-      })}
-    </div>
+      <div>
+        {projects.map((project) => {
+          const slug = project.id.replace(/\.mdx$/, '');
+          return (
+            <article class="border-b border-ink/15 dark:border-cloud/15">
+              <a class="group grid gap-4 py-8 transition-transform hover:translate-x-1 sm:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.4fr)_9rem] sm:items-start sm:gap-8" href={`/projects/${slug}/`}>
+                <h3 class="text-2xl font-medium tracking-[-0.025em] underline-offset-4 group-hover:underline group-hover:decoration-accent sm:text-3xl">{project.data.title}</h3>
+                <p class="max-w-2xl leading-7 text-ink/70 dark:text-cloud/70">{project.data.summary}</p>
+                <div class="font-display text-xs uppercase leading-5 tracking-wide text-ink/65 dark:text-cloud/55 sm:text-right">
+                  <p>{project.data.status.replace('-', ' ')}</p>
+                  <p>{projectFocus(project.data.tags)}</p>
+                </div>
+              </a>
+            </article>
+          );
+        })}
+      </div>
 
-    <a class="mt-7 inline-flex min-h-11 items-center border-b-2 border-accent font-medium transition-colors hover:bg-accent hover:text-night" href="/projects/">View all projects</a>
+      <a class="mt-7 inline-flex min-h-11 items-center border-b-2 border-accent font-medium transition-colors hover:bg-accent hover:text-cloud" href="/projects/">View all projects</a>
+    </div>
   </section>
 
   <section id="places" class="scroll-mt-24 pt-24 sm:pt-36" aria-labelledby="places-title">
     <h2 id="places-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Places</h2>
-    <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">A photo-led travel archive with locations, years, and short captions.</p>
-
-    <!-- TODO: Replace this empty state with 4-8 author-selected travel photographs. -->
-    <div class="mt-9 flex min-h-80 items-end bg-mist p-6 dark:bg-cloud/5 sm:min-h-[28rem] sm:p-10">
-      <div class="max-w-md border-t border-ink pt-4 dark:border-cloud">
-        <p class="text-xl font-medium">Travel photographs have not been added yet.</p>
-        <p class="mt-2 leading-6 text-ink/65 dark:text-cloud/65">The first set needs a place, a year, and a short caption for each image.</p>
-      </div>
+    <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">A draggable atlas for selected cities, countries, photographs, and short memories.</p>
+    <div class="mt-9">
+      <TravelMap client:only="react" lightMapSource={lightMapSource} darkMapSource={darkMapSource}>
+        <div slot="fallback" class="flex min-h-[23rem] items-end rounded-3xl bg-mist p-6 dark:bg-cloud/5 sm:min-h-[32rem] sm:p-8">
+          <p class="max-w-md text-lg leading-7 text-ink/65 dark:text-cloud/65">Preparing the interactive atlas.</p>
+        </div>
+      </TravelMap>
     </div>
   </section>
 
   <section id="interests" class="scroll-mt-24 pt-24 sm:pt-36" aria-labelledby="interests-title">
     <h2 id="interests-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Interests</h2>
-    <div class="mt-8 max-w-3xl border-y border-ink py-8 dark:border-cloud">
+    <div class="mt-8 max-w-4xl rounded-3xl bg-slate p-8 text-cloud shadow-[0_24px_70px_rgba(45,52,62,0.18)] sm:p-12">
       <p class="text-2xl leading-9 tracking-[-0.02em] sm:text-3xl sm:leading-10">Some interests stay private. This space will only include the books, music, images, and other things I intentionally choose to share.</p>
-      <p class="mt-6 font-display text-xs uppercase tracking-wide text-ink/65 dark:text-cloud/55">No public list yet</p>
+      <p class="mt-6 font-display text-xs uppercase tracking-wide text-cloud/60">No public list yet</p>
     </div>
   </section>
 
@@ -66,12 +99,12 @@ const projectFocus = (tags: string[]) => tags.filter((tag) => !tag.startsWith('T
     <h2 id="practices-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Practices</h2>
     <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">Structured records for things that benefit from returning to them over time.</p>
 
-    <div class="mt-9 grid border-y border-ink/20 dark:border-cloud/20 sm:grid-cols-2">
-      <article class="py-8 sm:pr-10">
+    <div class="mt-9 grid gap-4 sm:grid-cols-2">
+      <article class="rounded-3xl border border-ink/10 bg-surface/80 p-8 backdrop-blur-sm dark:border-cloud/10 dark:bg-cloud/5">
         <h3 class="text-2xl font-medium tracking-[-0.025em]">Learning</h3>
         <p class="mt-3 max-w-md leading-7 text-ink/70 dark:text-cloud/70">Topics, courses, and small experiments. Entries will be concise and tied to something concrete.</p>
       </article>
-      <article class="border-t border-ink/20 py-8 dark:border-cloud/20 sm:border-l sm:border-t-0 sm:pl-10">
+      <article class="rounded-3xl border border-ink/10 bg-surface/80 p-8 backdrop-blur-sm dark:border-cloud/10 dark:bg-cloud/5">
         <h3 class="text-2xl font-medium tracking-[-0.025em]">Training</h3>
         <p class="mt-3 max-w-md leading-7 text-ink/70 dark:text-cloud/70">Routines, distance, and verified personal records. No live location, schedule, or private health data.</p>
       </article>
@@ -79,12 +112,12 @@ const projectFocus = (tags: string[]) => tags.filter((tag) => !tag.startsWith('T
   </section>
 
   <section id="about" class="scroll-mt-24 pt-24 sm:pt-36" aria-labelledby="about-title">
-    <div class="border-t border-ink pt-10 dark:border-cloud">
+    <div class="rounded-3xl border border-ink/10 bg-surface/85 p-8 backdrop-blur-sm dark:border-cloud/10 dark:bg-cloud/5 sm:p-12">
       <h2 id="about-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">About</h2>
       <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/70 dark:text-cloud/70">I am Jasper Liu. This site is a home for projects, places, and interests I choose to make public. LinkedIn carries my professional history.</p>
       <div class="mt-7 flex flex-wrap gap-x-7 gap-y-3">
-        <a class="min-h-11 border-b-2 border-accent py-2 font-medium transition-colors hover:bg-accent hover:text-night" href="https://github.com/JJJasperl" rel="noreferrer" target="_blank">GitHub</a>
-        <a class="min-h-11 border-b-2 border-accent py-2 font-medium transition-colors hover:bg-accent hover:text-night" href="https://www.linkedin.com/in/jie-liu-0b8276267/" rel="noreferrer" target="_blank">LinkedIn</a>
+        <a class="min-h-11 border-b-2 border-accent py-2 font-medium transition-colors hover:bg-accent hover:text-cloud" href="https://github.com/JJJasperl" rel="noreferrer" target="_blank">GitHub</a>
+        <a class="min-h-11 border-b-2 border-accent py-2 font-medium transition-colors hover:bg-accent hover:text-cloud" href="https://www.linkedin.com/in/jie-liu-0b8276267/" rel="noreferrer" target="_blank">LinkedIn</a>
       </div>
     </div>
   </section>

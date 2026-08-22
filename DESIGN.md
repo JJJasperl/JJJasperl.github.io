@@ -2,14 +2,14 @@
 
 ## 1. Visual direction
 
-The site uses an evergreen personal-index language: one decisive photograph, a compact information rail, open editorial spacing, and concise records. It should feel personal, calm, technically literate, and deliberately selective.
+The site uses a **Living Photo Index** language: one decisive photograph, a compact information rail, open editorial spacing, concise records, and a small amount of ambient movement. It should feel personal, warm, technically literate, and playful without becoming a product landing page.
 
 The visual system remains quiet, but the page is no longer work-first. Projects, places, interests, and practices share the same hierarchy. Distinction comes from real photography, asymmetric composition, type scale, and the contrast between spacious media and dense indexes.
 
 Design dials for the homepage:
 
-- Design variance: 7/10
-- Motion intensity: 3/10
+- Design variance: 8/10
+- Motion intensity: 7/10
 - Visual density: 4/10
 
 ## 2. Design tokens
@@ -20,12 +20,15 @@ The canonical implementation lives in `tailwind.config.mjs`.
 
 | Token | Value | Role |
 |---|---:|---|
-| `paper` | `#f5f3ed` | Light background |
-| `ink` | `#171715` | Light-theme text and strong rules |
-| `night` | `#121210` | Dark background |
-| `cloud` | `#f2f0e9` | Dark-theme text |
-| `mist` | `#e8e5dc` | Quiet media and honest empty states |
-| `accent` | `#d9ff41` | Focus, selection, and high-signal interaction |
+| `paper` | `#f2ece2` | Warm cream light background |
+| `ink` | `#242720` | Light-theme text and strong rules |
+| `night` | `#171a18` | Dark background |
+| `cloud` | `#f4eee3` | Dark-theme text |
+| `mist` | `#ddd6c8` | Quiet media and honest empty states |
+| `accent` | `#bd6544` | Terracotta focus and interaction |
+| `surface` | `#fffaf1` | Warm elevated content surface |
+| `slate` | `#3b4658` | Deep blue-grey feature surface |
+| `sage` | `#788278` | Muted supporting accent |
 
 Use the accent sparingly. It marks focus, active navigation, selection, and one important interaction per view. Do not introduce a competing accent without updating this document.
 
@@ -41,7 +44,7 @@ Typography creates hierarchy before borders or containers are added.
 
 ## 3. Layout and spacing
 
-- Main content width: `max-w-6xl`.
+- Main content width: `max-w-7xl`.
 - Page gutters: `1.25rem` on mobile and `2rem` from small screens upward.
 - The homepage opens with an asymmetric media and index composition.
 - Multi-column sections collapse to a strict single reading column below `768px`.
@@ -50,10 +53,11 @@ Typography creates hierarchy before borders or containers are added.
 
 ## 4. Shape, borders, and depth
 
-- Media and content surfaces use minimal radius, normally `rounded-sm` or square.
+- The portrait, map, and major information surfaces may use a confident `rounded-3xl` radius.
 - Fine rules separate real records. Avoid wrapping every section in a card.
 - Empty states are flat, clearly labeled surfaces. They never imitate screenshots, maps, or data.
-- Avoid glass panels, thick shadows, decorative outlines, and nested containers.
+- Use warm tinted shadows only to separate the primary photographic composition from the cream canvas.
+- Avoid obvious glass effects, thick neutral shadows, decorative outlines, and deeply nested containers.
 
 ## 5. Homepage patterns
 
@@ -74,7 +78,8 @@ Typography creates hierarchy before borders or containers are added.
 
 - Places eventually use real travel photographs, a location, a year, and a short caption.
 - Never show real-time location or infer a place from image metadata.
-- Until photographs are selected, show one honest empty state rather than stock travel imagery.
+- Use a flat, draggable dotted atlas with restrained zoom rather than a heavyweight 3D globe.
+- Until public locations are approved, show the atlas with an honest empty state and no invented markers.
 
 ### Interests and practices
 
@@ -84,8 +89,9 @@ Typography creates hierarchy before borders or containers are added.
 
 ## 6. Motion and interaction
 
-- Motion is limited to hover, focus, theme changes, and future media selection.
-- Do not add scroll hijacking, parallax, marquees, cursor effects, or automatic carousels.
+- Use low-density, palette-derived particles as the only perpetual ambient layer on the homepage.
+- Use restrained portrait parallax tied to native scroll position; never replace or hijack scrolling.
+- Do not add marquees, cursor replacements, automatic carousels, or competing perpetual animations.
 - Animate only transform and opacity when motion is necessary.
 - Nonessential motion is disabled under `prefers-reduced-motion`.
 
@@ -121,7 +127,7 @@ Do not introduce:
 - Timeline structures that imply frequent publishing.
 - Equal card grids used only to fill space.
 - Fake maps, fake screenshots, invented metrics, or generated personal memories.
-- Gradient text, gratuitous glass, particles, 3D scenes, or excessive reveal animation.
+- Gradient text, neon particles, heavyweight 3D scenes, obvious paper textures, or excessive reveal animation.
 - Decorative section numbers, status dots, scroll prompts, or poetic micro-labels.
 - Multiple accent colors, unrelated typefaces, or inconsistent radius systems.
 

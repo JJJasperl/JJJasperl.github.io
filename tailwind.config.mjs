@@ -5,12 +5,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#f5f3ed',
-        ink: '#171715',
-        night: '#121210',
-        cloud: '#f2f0e9',
-        mist: '#e8e5dc',
-        accent: '#d9ff41',
+        paper: '#f2ece2',
+        ink: '#242720',
+        night: '#171a18',
+        cloud: '#f4eee3',
+        mist: '#ddd6c8',
+        accent: '#bd6544',
+        surface: '#fffaf1',
+        slate: '#3b4658',
+        sage: '#788278',
       },
       fontFamily: {
         sans: ['"Archivo Variable"', '"Helvetica Neue"', 'Arial', 'ui-sans-serif', 'system-ui', 'sans-serif'],

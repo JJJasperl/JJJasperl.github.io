@@ -4,12 +4,14 @@
 
 :root {
   color-scheme: light;
-  --scroll-thumb: #171715;
+  --scroll-thumb: #242720;
+  --particle-rgb: 72 82 74;
 }
 
 :root.dark {
   color-scheme: dark;
-  --scroll-thumb: #f2f0e9;
+  --scroll-thumb: #f4eee3;
+  --particle-rgb: 205 197 184;
 }
 
 @layer base {
@@ -20,7 +22,7 @@
 
   body {
     @apply bg-paper font-sans text-ink transition-colors duration-200 dark:bg-night dark:text-cloud;
-    caret-color: #d9ff41;
+    caret-color: #bd6544;
   }
 
   * {
@@ -28,13 +30,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid #171715;
+    outline: 2px solid #242720;
     outline-offset: 4px;
-    box-shadow: 0 0 0 4px #d9ff41;
+    box-shadow: 0 0 0 4px #bd6544;
   }
 
   .dark :focus-visible {
-    outline-color: #f2f0e9;
+    outline-color: #f4eee3;
   }
 
   h1,
@@ -56,6 +58,57 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
     }
+  }
+}
+
+@layer components {
+  .travel-map-shell {
+    @apply overflow-hidden rounded-3xl border border-ink/10 bg-surface shadow-[0_28px_80px_rgba(66,55,42,0.16)] dark:border-cloud/10 dark:bg-cloud/5;
+  }
+
+  .travel-map-canvas {
+    @apply relative h-[23rem] w-full overflow-hidden sm:h-[32rem] lg:h-[38rem];
+  }
+
+  .travel-map-canvas svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .travel-map-copy {
+    @apply grid gap-5 border-t border-ink/10 bg-surface/95 p-6 dark:border-cloud/10 dark:bg-night/90 sm:grid-cols-[minmax(0,1fr)_minmax(15rem,0.55fr)] sm:items-end sm:p-8;
+  }
+
+  .travel-map-place {
+    @apply text-xl font-medium tracking-[-0.02em] sm:text-2xl;
+  }
+
+  .travel-map-caption {
+    @apply mt-2 max-w-2xl leading-7 text-ink/65 dark:text-cloud/65;
+  }
+
+  .travel-map-help {
+    @apply text-sm leading-6 text-ink/55 dark:text-cloud/55 sm:text-right;
+  }
+
+  .travel-map-controls {
+    @apply absolute bottom-4 right-4 z-10 flex overflow-hidden rounded-full border border-ink/15 bg-surface/90 shadow-lg backdrop-blur-md dark:border-cloud/15 dark:bg-night/85;
+  }
+
+  .travel-map-controls button {
+    @apply min-h-11 min-w-11 border-r border-ink/10 px-3 text-sm font-medium text-ink transition-colors last:border-r-0 hover:bg-accent hover:text-cloud dark:border-cloud/10 dark:text-cloud;
+  }
+
+  .travel-map-place-list {
+    @apply mb-4 flex flex-wrap justify-start gap-2 sm:justify-end;
+  }
+
+  .travel-map-place-list button {
+    @apply rounded-full border border-ink/15 px-3 py-2 text-sm transition-colors hover:border-accent hover:bg-accent hover:text-cloud dark:border-cloud/15;
+  }
+
+  .travel-map-place-list button[aria-pressed='true'] {
+    @apply border-accent bg-accent text-cloud;
   }
 }
 

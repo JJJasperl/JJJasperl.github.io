@@ -2,21 +2,24 @@
 import ThemeToggle from './ThemeToggle';
 
 const currentPath = Astro.url.pathname;
+const homeAnchor = (anchor: string) => currentPath === '/' ? anchor : `/${anchor}`;
 const links = [
   { href: '/projects/', label: 'Projects', active: currentPath.startsWith('/projects') },
-  { href: '/#places', label: 'Places', active: false },
-  { href: '/#about', label: 'About', active: false },
+  { href: homeAnchor('#places'), label: 'Places', active: false },
+  { href: homeAnchor('#about'), label: 'About', active: false },
 ];
 ---
 
-<header class="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
-  <a href="/" class="font-display text-sm font-medium tracking-tight underline-offset-4 hover:underline hover:decoration-accent dark:hover:text-accent" aria-label="Jasper home">JJ.</a>
-  <nav aria-label="Primary navigation" class="flex items-center gap-3 text-sm sm:gap-5">
-    {links.map((link) => (
-      <a href={link.href} aria-current={link.active ? 'page' : undefined} class:list={['underline-offset-4 hover:underline hover:decoration-accent dark:hover:text-accent', link.active && 'font-medium underline decoration-accent decoration-2']}>
-        {link.label}
-      </a>
-    ))}
-    <ThemeToggle client:load />
-  </nav>
+<header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur-md dark:border-cloud/10 dark:bg-night/80">
+  <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+    <a href="/" class="font-display text-sm font-medium tracking-tight underline-offset-4 hover:underline hover:decoration-accent dark:hover:text-accent" aria-label="Jasper home">JJ.</a>
+    <nav aria-label="Primary navigation" class="flex items-center gap-3 text-sm sm:gap-5">
+      {links.map((link) => (
+        <a href={link.href} aria-current={link.active ? 'page' : undefined} class:list={['underline-offset-4 hover:underline hover:decoration-accent dark:hover:text-accent', link.active && 'font-medium underline decoration-accent decoration-2']}>
+          {link.label}
+        </a>
+      ))}
+      <ThemeToggle client:load />
+    </nav>
+  </div>
 </header>

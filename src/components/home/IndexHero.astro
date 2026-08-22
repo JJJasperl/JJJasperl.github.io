@@ -1,4 +1,6 @@
 ---
+import ParallaxPortrait from './ParallaxPortrait';
+
 const indexItems = [
   { label: 'Projects', description: 'Things I have made', href: '#projects' },
   { label: 'Places', description: 'Photographs from somewhere I have been', href: '#places' },
@@ -7,28 +9,27 @@ const indexItems = [
 ];
 ---
 
-<section class="grid border-b border-ink/15 pb-12 dark:border-cloud/15 lg:min-h-[calc(100dvh-9rem)] lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.75fr)] lg:gap-10 lg:pb-16" aria-labelledby="home-title">
-  <figure class="aspect-[16/10] overflow-hidden bg-mist dark:bg-cloud/5 sm:aspect-[16/8] lg:aspect-auto lg:min-h-[36rem]">
-    <img
-      src="/legacy/img/prof_pic.jpg"
-      alt="Portrait of Jasper Liu outdoors"
-      class="h-full w-full object-cover object-[50%_44%]"
-      decoding="async"
-      fetchpriority="high"
-    />
-  </figure>
+<section class="relative grid pb-10 lg:min-h-[calc(100dvh-8rem)] lg:grid-cols-[minmax(0,1.55fr)_minmax(21rem,0.8fr)] lg:items-center lg:pb-16" aria-labelledby="home-title">
+  <ParallaxPortrait
+    client:load
+    src="/legacy/img/prof_pic.jpg"
+    alt="Portrait of Jasper Liu outdoors beside the water"
+    priority
+    className="aspect-[16/11] rounded-3xl bg-mist shadow-[0_28px_80px_rgba(66,55,42,0.16)] sm:aspect-[16/9] lg:min-h-[38rem] lg:aspect-auto"
+    imageClassName="object-[50%_44%]"
+  />
 
-  <div class="flex flex-col justify-between pt-8 lg:pt-2">
+  <div class="relative z-10 mx-4 -mt-6 flex flex-col justify-between rounded-3xl border border-ink/10 bg-surface/90 p-6 shadow-[0_24px_70px_rgba(66,55,42,0.18)] backdrop-blur-md dark:border-cloud/10 dark:bg-night/95 sm:mx-8 sm:p-8 lg:mx-0 lg:-ml-20 lg:mt-0 lg:min-h-[32rem] lg:p-10">
     <div>
-      <h1 id="home-title" class="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl">Jasper Liu</h1>
+      <h1 id="home-title" class="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] [word-spacing:0.08em] sm:text-6xl">Jasper Liu</h1>
       <p class="mt-6 max-w-sm text-lg leading-7 text-ink/70 dark:text-cloud/70">Projects, places, and a few things I keep returning to.</p>
     </div>
 
-    <nav class="mt-12 border-t border-ink dark:border-cloud" aria-label="Explore Jasper's personal index">
+    <nav class="mt-12 border-t border-ink/80 dark:border-cloud/80" aria-label="Explore Jasper's personal index">
       {indexItems.map((item) => (
-        <a class="group grid min-h-14 grid-cols-[7.5rem_1fr] items-center gap-4 border-b border-ink/20 py-3 transition-colors hover:bg-accent hover:text-night dark:border-cloud/20 dark:hover:text-night sm:grid-cols-[8.5rem_1fr]" href={item.href}>
+        <a class="group grid min-h-14 grid-cols-[7.5rem_1fr] items-center gap-4 border-b border-ink/15 py-3 transition-[background-color,transform] hover:translate-x-1 hover:bg-accent hover:text-cloud dark:border-cloud/15 sm:grid-cols-[8.5rem_1fr]" href={item.href}>
           <span class="pl-2 font-medium sm:pl-3">{item.label}</span>
-          <span class="pr-2 text-sm text-ink/60 transition-colors group-hover:text-night dark:text-cloud/60 dark:group-hover:text-night sm:pr-3">{item.description}</span>
+          <span class="pr-2 text-sm text-ink/60 transition-colors group-hover:text-cloud dark:text-cloud/60 sm:pr-3">{item.description}</span>
         </a>
       ))}
     </nav>
