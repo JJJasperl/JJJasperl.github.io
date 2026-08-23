@@ -13,10 +13,10 @@ function makeParticle(width: number, height: number): Particle {
   return {
     x: Math.random() * width,
     y: Math.random() * height,
-    radius: 0.35 + Math.random() * 0.65,
-    alpha: 0.08 + Math.random() * 0.14,
-    driftX: (Math.random() - 0.5) * 0.08,
-    driftY: -0.015 - Math.random() * 0.055,
+    radius: 0.65 + Math.random() * 0.9,
+    alpha: 0.14 + Math.random() * 0.16,
+    driftX: 0.025 + Math.random() * 0.09,
+    driftY: -0.02 - Math.random() * 0.065,
   };
 }
 
@@ -39,9 +39,9 @@ export default function ParticleField() {
     let pageVisible = !document.hidden;
 
     const particleCount = () => {
-      if (width < 640) return 26;
-      if (width < 1024) return 44;
-      return 72;
+      if (width < 640) return 46;
+      if (width < 1024) return 86;
+      return 132;
     };
 
     const readColor = () => {
@@ -76,9 +76,9 @@ export default function ParticleField() {
       draw();
     };
 
-    const animate = () => {
+    const animate = (time = 0) => {
       for (const particle of particles) {
-        particle.x += particle.driftX;
+        particle.x += particle.driftX + Math.sin(time * 0.00035 + particle.y * 0.006) * 0.018;
         particle.y += particle.driftY;
 
         if (pointer.active) {

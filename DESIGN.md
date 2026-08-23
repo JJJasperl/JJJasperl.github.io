@@ -2,9 +2,9 @@
 
 ## 1. Visual direction
 
-The site uses a **Living Photo Index** language: one decisive photograph, a compact information rail, open editorial spacing, concise records, and a small amount of ambient movement. It should feel personal, warm, technically literate, and playful without becoming a product landing page.
+The site uses a **Living Landscape Index** language: one author-derived watercolor landscape, a compact information rail, open editorial spacing, concise records, and a small amount of ambient movement. It should feel personal, warm, technically literate, and playful without becoming a product landing page.
 
-The visual system remains quiet, but the page is no longer work-first. Projects, places, interests, and practices share the same hierarchy. Distinction comes from real photography, asymmetric composition, type scale, and the contrast between spacious media and dense indexes.
+The visual system remains quiet, but the page is no longer work-first. Projects, places, interests, and practices share the same hierarchy. Distinction comes from illustrated memories derived from Jasper's photographs, asymmetric composition, type scale, and the contrast between spacious media and dense indexes.
 
 Design dials for the homepage:
 
@@ -46,7 +46,7 @@ Typography creates hierarchy before borders or containers are added.
 
 - Main content width: `max-w-7xl`.
 - Page gutters: `1.25rem` on mobile and `2rem` from small screens upward.
-- The homepage opens with an asymmetric media and index composition.
+- The homepage opens with an editorial split between a large landscape window and a compact index rail.
 - Multi-column sections collapse to a strict single reading column below `768px`.
 - Sections use distinct layout families rather than repeating cards or alternating image-text rows.
 - Use generous separation between major subjects and tighter spacing inside a record.
@@ -61,12 +61,12 @@ Typography creates hierarchy before borders or containers are added.
 
 ## 5. Homepage patterns
 
-### Personal Index hero
+### Landscape Index hero
 
-- A real portrait or personal photograph leads the first viewport.
+- An author-approved landscape illustration derived from Jasper's own photograph leads the first viewport; personal portraits are not required.
 - The text stack contains Jasper's name and one short description.
 - A compact index links to Projects, Places, Interests, and Practices.
-- Index hover and focus states communicate selection without moving the layout.
+- Index hover and focus states can select a corresponding landscape and subtle palette wash without moving the layout.
 
 ### Projects
 
@@ -98,7 +98,7 @@ Typography creates hierarchy before borders or containers are added.
 ## 7. Responsive behavior
 
 - The first viewport must remain legible without horizontal overflow.
-- The portrait uses a wide crop on mobile and a taller crop on desktop.
+- Landscape crops keep their focal point legible across mobile, tablet, and desktop.
 - Index rows retain at least 44px touch targets and never depend on hover.
 - Project metadata and external links remain understandable on narrow screens.
 

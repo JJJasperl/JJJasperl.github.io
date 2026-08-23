@@ -62,6 +62,15 @@
 }
 
 @layer components {
+  .ink-scene {
+    -webkit-mask-image: url('/images/home/ink-wash-mask.svg');
+    mask-image: url('/images/home/ink-wash-mask.svg');
+    -webkit-mask-position: left center;
+    mask-position: left center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
   .travel-map-shell {
     @apply overflow-hidden rounded-3xl border border-ink/10 bg-surface shadow-[0_28px_80px_rgba(66,55,42,0.16)] dark:border-cloud/10 dark:bg-cloud/5;
   }

@@ -4,16 +4,24 @@ This file records approved visual directions and candidate components. It is a r
 
 ## Approved homepage direction
 
-Working concept: **Living Photo Index**.
+Working concept: **Living Landscape Index**.
 
 - Keep the existing personal-index information architecture.
 - Use a warmer cream canvas, but do not imitate paper, sketchbooks, or handmade stationery.
-- Let large personal, project, and travel photographs provide the main visual identity.
+- Let watercolor memories derived from Jasper's landscape and travel photographs provide the main visual identity. A personal portrait is not required.
 - Use restrained photo parallax to create depth while preserving native scrolling.
-- Use a low-density particle field as atmosphere, not as the main subject.
+- Use a visible but restrained particle flow as atmosphere, not as the main subject.
 - Particles must use colors derived from the page palette, remain visible but quiet on cream, and avoid neon glow or high-contrast starfield styling.
 - All automatic motion must become static under `prefers-reduced-motion`.
 - Mobile should use fewer particles and simpler or static photo positioning.
+
+### Homepage scene system
+
+- The hero uses five approved watercolor illustrations derived from Jasper's own photographs and optimized as WebP assets.
+- The coast is the default scene. Projects uses the mountain-window scene, Places uses Yellowstone, Interests uses the snow forest and car, and Practices uses the mountain reflection.
+- Desktop uses an editorial split: the illustration occupies the left field and the index has its own right rail instead of covering the artwork.
+- Hover and keyboard focus use a Soft Ink Dissolve transition with a lightweight SVG mask, blur crossfade, and reduced-motion fallback.
+- The personal portrait and earlier photographic sunset remain outside the active homepage direction.
 
 ## Candidate modules
 
@@ -46,7 +54,7 @@ Working concept: **Living Photo Index**.
 
 7. [Aceternity Parallax Hero Images](https://ui.aceternity.com/components/parallax-hero-images)
    - Mouse-driven depth effect for a maximum of eight photographs.
-   - Good prototype candidate if the first screen becomes a loose composition of personal images.
+   - Good prototype reference if the first screen later becomes a loose composition of landscape images.
    - The mobile fallback should become a static crop or small contact sheet.
 
 8. [Aceternity Layout Grid](https://ui.aceternity.com/components/layout-grid)
@@ -121,7 +129,7 @@ If the rotating globe itself becomes a central interaction, test Cobe first. Mov
 
 ## Decisions still needed
 
-- Select the particle color behavior on the final cream palette.
+- Decide later whether Travel should become a separate index entry or remain part of Places.
 - Decide whether travel photos feel better as draggable prints, a focus gallery, or a simple expandable contact sheet.
 - Decide later whether the flat atlas needs illustrated country shapes or photo pins; a globe is not required.
 - Supply the initial list of public cities and countries before any map data is published.
