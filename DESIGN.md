@@ -6,6 +6,8 @@ The site uses a **Living Landscape Index** language: one author-derived watercol
 
 The visual system remains quiet, but the page is no longer work-first. Projects, places, interests, and practices share the same hierarchy. Distinction comes from illustrated memories derived from Jasper's photographs, asymmetric composition, type scale, and the contrast between spacious media and dense indexes.
 
+Project discovery behaves like a small interactive exhibition rather than a uniform catalogue: imagery leads, the active work gains emphasis, and text and explicit navigation remain stable. Interaction should clarify what can be explored without turning the site into an effects showcase.
+
 Design dials for the homepage:
 
 - Design variance: 8/10
@@ -91,7 +93,7 @@ Typography creates hierarchy before borders or containers are added.
 
 - Use low-density, palette-derived particles as the only perpetual ambient layer on the homepage.
 - Use restrained portrait parallax tied to native scroll position; never replace or hijack scrolling.
-- Do not add marquees, cursor replacements, automatic carousels, or competing perpetual animations.
+- Do not add cursor replacements, generic promotional carousels, or competing perpetual animations. The homepage project exhibition may use one slow, manually draggable horizontal loop because it creates a distinct section rhythm; it must stop on hover, focus, touch interaction, and reduced-motion preference.
 - Animate only transform and opacity when motion is necessary.
 - Nonessential motion is disabled under `prefers-reduced-motion`.
 

@@ -34,7 +34,7 @@ const visibleTags = data.tags.filter((tag: string) => !tag.startsWith('TODO'));
     {isPlaceholderCover ? (
       <div class="mt-10 flex aspect-[16/8] w-full items-end rounded-sm bg-mist p-6 font-display text-xs uppercase tracking-wide text-ink/65 dark:bg-cloud/5 dark:text-cloud/55">Project image pending</div>
     ) : (
-      <img src={data.cover} alt={`Preview of ${data.title}`} class="mt-10 aspect-[16/8] w-full rounded-sm bg-mist object-cover dark:bg-cloud/5" />
+      <img src={data.cover} alt={data.coverAlt ?? `Preview of ${data.title}`} style={{ objectPosition: data.coverPosition }} class="mt-10 aspect-[16/8] w-full rounded-sm bg-mist object-cover dark:bg-cloud/5" />
     )}
 
     {data.metrics.length > 0 && <dl class="my-12 grid gap-6 border-y border-ink/15 py-6 sm:grid-cols-3 dark:border-cloud/15">{data.metrics.map((metric) => <div><dt class="font-display text-[11px] uppercase tracking-wide text-ink/65 dark:text-cloud/55">{metric.label}</dt><dd class="mt-2 text-2xl font-medium tracking-[-0.04em]">{metric.value}</dd></div>)}</dl>}

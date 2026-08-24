@@ -2,16 +2,24 @@
 import { getCollection } from 'astro:content';
 import DottedMap from 'dotted-map';
 import IndexHero from '../components/home/IndexHero.astro';
+import HomeProjectStage from '../components/projects/HomeProjectStage';
 import TravelMap from '../components/home/TravelMap';
 import { travelPlaces } from '../data/travel';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const projectOrder = ['cs284a-final', 'computational-photography', 'runlink', 'orderly', 'meal-mate', 'interview-quest'];
 const projects = (await getCollection('projects'))
-  .filter((project) => project.data.featured)
-  .sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0))
-  .slice(0, 3);
-
-const projectFocus = (tags: string[]) => tags.filter((tag) => !tag.startsWith('TODO')).slice(0, 2).join(', ');
+  .filter((project) => project.data.listed)
+  .sort((a, b) => projectOrder.indexOf(a.id.replace(/\.mdx$/, '')) - projectOrder.indexOf(b.id.replace(/\.mdx$/, '')))
+  .map((project) => ({
+    slug: project.id.replace(/\.mdx$/, ''),
+    title: project.data.title,
+    summary: project.data.summary,
+    cover: project.data.cover,
+    coverAlt: project.data.coverAlt ?? `Preview of ${project.data.title}`,
+    coverPosition: project.data.coverPosition,
+    focus: project.data.tags.filter((tag) => !tag.startsWith('TODO'))[0] ?? 'Project story',
+  }));
 
 const createMapSource = (palette: { ocean: string; land: string; marker: string }) => {
   const map = new DottedMap({
@@ -47,32 +55,13 @@ const darkMapSource = createMapSource({ ocean: '#263238', land: '#c8bead', marke
   <IndexHero />
 
   <section id="projects" class="scroll-mt-24 pt-24 sm:pt-32" aria-labelledby="projects-title">
-    <div class="rounded-3xl border border-ink/10 bg-surface/85 p-6 shadow-[0_24px_70px_rgba(66,55,42,0.12)] backdrop-blur-sm dark:border-cloud/10 dark:bg-cloud/5 sm:p-10">
-      <div class="border-b border-ink pb-6 dark:border-cloud">
-        <h2 id="projects-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Projects</h2>
-        <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">Selected things I have made, including work that cannot be fully represented by a public repository.</p>
-      </div>
-
+    <div class="mb-8 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.65fr)] sm:items-end">
       <div>
-        {projects.map((project) => {
-          const slug = project.id.replace(/\.mdx$/, '');
-          return (
-            <article class="border-b border-ink/15 dark:border-cloud/15">
-              <a class="group grid gap-4 py-8 transition-transform hover:translate-x-1 sm:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.4fr)_9rem] sm:items-start sm:gap-8" href={`/projects/${slug}/`}>
-                <h3 class="text-2xl font-medium tracking-[-0.025em] underline-offset-4 group-hover:underline group-hover:decoration-accent sm:text-3xl">{project.data.title}</h3>
-                <p class="max-w-2xl leading-7 text-ink/70 dark:text-cloud/70">{project.data.summary}</p>
-                <div class="font-display text-xs uppercase leading-5 tracking-wide text-ink/65 dark:text-cloud/55 sm:text-right">
-                  <p>{project.data.status.replace('-', ' ')}</p>
-                  <p>{projectFocus(project.data.tags)}</p>
-                </div>
-              </a>
-            </article>
-          );
-        })}
+        <h2 id="projects-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Projects</h2>
       </div>
-
-      <a class="mt-7 inline-flex min-h-11 items-center border-b-2 border-accent font-medium transition-colors hover:bg-accent hover:text-cloud" href="/projects/">View all projects</a>
+      <p class="max-w-xl leading-7 text-ink/65 dark:text-cloud/65 sm:justify-self-end">A visual index of course work, experiments, and collaborative builds. Move through the selection to look around.</p>
     </div>
+    <HomeProjectStage client:visible projects={projects} />
   </section>
 
   <section id="places" class="scroll-mt-24 pt-24 sm:pt-36" aria-labelledby="places-title">

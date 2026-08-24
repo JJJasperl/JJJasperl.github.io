@@ -1,17 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/projects/ProjectCard.astro';
+import ProjectFocusGallery from '../../components/projects/ProjectFocusGallery';
 
-const projects = (await getCollection('projects')).sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
+const projectOrder = ['cs284a-final', 'computational-photography', 'runlink', 'orderly', 'meal-mate', 'interview-quest'];
+const allProjects = (await getCollection('projects')).filter((project) => project.data.listed);
+const previewFor = (project: (typeof allProjects)[number]) => ({
+  slug: project.id.replace(/\.mdx$/, ''),
+  title: project.data.title,
+  summary: project.data.summary,
+  cover: project.data.cover,
+  coverAlt: project.data.coverAlt ?? `Preview of ${project.data.title}`,
+  coverPosition: project.data.coverPosition,
+  focus: project.data.tags.filter((tag) => !tag.startsWith('TODO'))[0] ?? 'Project story',
+});
+const projects = allProjects
+  .sort((a, b) => projectOrder.indexOf(a.id.replace(/\.mdx$/, '')) - projectOrder.indexOf(b.id.replace(/\.mdx$/, '')))
+  .map(previewFor);
 ---
 
 <BaseLayout title="Projects | Jasper Liu" description="Selected project stories by Jasper Liu.">
-  <section class="max-w-3xl">
-    <h1 class="text-5xl font-medium tracking-[-0.04em] sm:text-7xl">Projects</h1>
-    <p class="mt-6 text-lg leading-8 text-ink/70 dark:text-cloud/70">Selected work across product engineering, AI, and visual computing. Each page records the thinking behind the implementation, not just the final interface.</p>
+  <section class="grid gap-8 border-b border-ink pb-10 dark:border-cloud sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.65fr)] sm:items-end sm:pb-12">
+    <div>
+      <h1 class="text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">Projects</h1>
+    </div>
+    <p class="max-w-xl text-lg leading-8 text-ink/65 dark:text-cloud/65 sm:justify-self-end">A visual first look at selected builds. The longer stories will grow here once the project material and contribution notes are ready.</p>
   </section>
-  <section class="mt-16">
-    {projects.map((project) => <ProjectCard project={project} />)}
+
+  <section class="mt-10 sm:mt-14" aria-label="Projects">
+    <ProjectFocusGallery client:load projects={projects} />
   </section>
 </BaseLayout>

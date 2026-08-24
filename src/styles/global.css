@@ -62,6 +62,48 @@
 }
 
 @layer components {
+  .project-marquee-viewport {
+    cursor: grab;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .project-marquee-viewport:active {
+    cursor: grabbing;
+  }
+
+  .project-marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .project-marquee-viewport {
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  .project-card-touch-summary {
+    display: block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card-touch-summary {
+      display: none;
+    }
+  }
+
+  .project-marquee-track {
+    display: flex;
+    width: max-content;
+  }
+
+  .project-marquee-group {
+    display: flex;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
   .ink-scene {
     -webkit-mask-image: url('/images/home/ink-wash-mask.svg');
     mask-image: url('/images/home/ink-wash-mask.svg');
@@ -119,6 +161,7 @@
   .travel-map-place-list button[aria-pressed='true'] {
     @apply border-accent bg-accent text-cloud;
   }
+
 }
 
 @layer utilities {

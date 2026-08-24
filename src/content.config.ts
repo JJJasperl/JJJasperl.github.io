@@ -13,8 +13,11 @@ const projects = defineCollection({
     repository: z.string().url().optional(),
     demo: z.string().url().optional(),
     cover: z.string(),
+    coverAlt: z.string().optional(),
+    coverPosition: z.string().default('center'),
     metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     featured: z.boolean().default(false),
+    listed: z.boolean().default(true),
   }),
 });
 
