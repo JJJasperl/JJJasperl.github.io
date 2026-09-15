@@ -75,6 +75,9 @@ Typography creates hierarchy before borders or containers are added.
 - Project entries prioritize title, concise summary, status, and one verified area of focus.
 - Draft covers are rendered as explicit media-pending states instead of decorative SVG substitutes.
 - Repository links are optional because private projects may still have public case studies.
+- Project detail pages are one-minute case notes: one evidence image, three short narrative sections, and a persistent overview with the primary external link.
+- Desktop detail pages keep the overview in a quiet sticky side surface; mobile places it inline below the title and summary.
+- Metrics strips and multi-image galleries are not part of the default detail template. Additional evidence belongs in the repository unless a future project genuinely needs a longer story.
 
 ### Places
 

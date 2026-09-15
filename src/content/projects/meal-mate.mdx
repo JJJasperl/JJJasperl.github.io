@@ -1,35 +1,30 @@
 ---
 title: "MealMate"
-summary: "A team project around meal planning and everyday food decisions. The product story and contribution notes are still being prepared."
-status: draft
-tags: ["Product", "Applied AI", "Course project"]
-role: "TODO: confirm individual contribution and collaborators"
+summary: "A multi-agent meal-planning prototype that turns a food request into recipes, availability-aware substitutions, and a shopping list."
+date: 2024-12-20
+period: "Fall 2024"
+status: archived
+tags: ["Applied AI", "Multi-agent systems", "Full-stack prototype"]
+role: "Team project; contributed backend structure, front end and back end integration, recipe selection UI, and evaluation tooling"
 repository: "https://github.com/LIYunzhe1408/MealMate"
-cover: "/images/projects/meal-mate.png"
-coverAlt: "MealMate project interface layout"
-coverPosition: "top center"
+demo: "https://youtu.be/bAT-jZhDtCw"
+cover: "/images/projects/covers/mealmate.webp"
+coverAlt: "Three meal choices surround a phone while a simplified home cook prepares food in a calm kitchen"
+coverPosition: "center"
+detailHero: "/images/projects/meal-mate.png"
+detailHeroAlt: "MealMate interface showing a recipe conversation, selectable recipe cards, and a shopping cart"
 featured: false
-listed: true
+listed: false
 ---
 
-> **Draft - not yet a factual project record.** Verify the project brief, collaborator attribution, and whether any course or user data must be abstracted.
+## The project
 
-## Background / problem
+MealMate is a six-person course prototype that turns a food request into recipe choices and an actionable shopping list. A Chef service proposes recipes, then a Line Cook service checks pantry basics, grocery matches, substitutions, and price preferences.
 
-TODO: Describe the meal-planning or food-related problem this project addressed, using author-approved language.
+## My contribution
 
-## Constraints
+I contributed the initial Flask structure, React and API integration, recipe selection screens, and evaluation work using ROUGE-L and BERTScore. The prototype uses grocery-data snapshots rather than claiming live inventory.
 
-TODO: Record the course, timeline, data, or platform constraints.
+## What stayed with me
 
-## Architecture and key decisions
-
-TODO: Describe the product flow and key technical or UX decisions.
-
-## Technical implementation
-
-TODO: Add only verified implementation facts and clearly attribute team work.
-
-## Results / learnings
-
-TODO: Add confirmed results, user feedback, or lessons learned.
+Generative output needs deterministic validation and structured data before it can become a useful action. Separating recipe ideation from constrained ingredient matching made that boundary easier to reason about.

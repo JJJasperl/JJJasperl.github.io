@@ -1,0 +1,29 @@
+---
+title: "Build Your Own World"
+summary: "A deterministic 2D world engine that generates connected rooms and corridors, supports exploration and persistence, and adds distance-aware lighting."
+date: 2022-12-05
+period: "Fall 2022"
+status: archived
+tags: ["Java", "Procedural generation", "Interactive systems"]
+role: "Two-person course project; implementation covered world generation, interaction, persistence, and dynamic lighting"
+demo: "https://www.youtube.com/watch?v=CgPNk4_X8Mw"
+cover: "/images/projects/covers/byow.webp"
+coverAlt: "Isometric procedural rooms and corridors emerging from darkness around a single warm local light"
+coverPosition: "center"
+detailHero: "/images/projects/byow/world-generation.jpg"
+detailHeroAlt: "Generated tile world with several connected rooms, turning hallways, and an avatar"
+featured: false
+listed: false
+---
+
+## The project
+
+Build Your Own World is a two-person Java project that generates deterministic tile worlds from a seed. Rooms and turning corridors remain connected while exploration, tile inspection, saving, loading, and distance-aware lighting share one world state.
+
+## My contribution
+
+We built the generation, interaction, persistence, and lighting systems together. The page stays at the shared-system level because the private course history does not provide a reliable individual contribution split.
+
+## What stayed with me
+
+Determinism made the open-ended system testable. Once generation, input processing, persistence, and rendering depend on the same state, small inconsistencies compound quickly.

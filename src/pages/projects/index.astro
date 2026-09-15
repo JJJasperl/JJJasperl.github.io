@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectFocusGallery from '../../components/projects/ProjectFocusGallery';
 
-const projectOrder = ['cs284a-final', 'computational-photography', 'runlink', 'orderly', 'meal-mate', 'interview-quest'];
+const projectOrder = ['cs284a-final', 'computational-photography', 'pintos', 'rlpfc-study', 'runlink'];
 const allProjects = (await getCollection('projects')).filter((project) => project.data.listed);
 const previewFor = (project: (typeof allProjects)[number]) => ({
   slug: project.id.replace(/\.mdx$/, ''),
@@ -12,6 +12,8 @@ const previewFor = (project: (typeof allProjects)[number]) => ({
   cover: project.data.cover,
   coverAlt: project.data.coverAlt ?? `Preview of ${project.data.title}`,
   coverPosition: project.data.coverPosition,
+  coverFit: project.data.coverFit,
+  coverBackground: project.data.coverBackground,
   focus: project.data.tags.filter((tag) => !tag.startsWith('TODO'))[0] ?? 'Project story',
 });
 const projects = allProjects
@@ -24,7 +26,7 @@ const projects = allProjects
     <div>
       <h1 class="text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">Projects</h1>
     </div>
-    <p class="max-w-xl text-lg leading-8 text-ink/65 dark:text-cloud/65 sm:justify-self-end">A visual first look at selected builds. The longer stories will grow here once the project material and contribution notes are ready.</p>
+    <p class="max-w-xl text-lg leading-8 text-ink/65 dark:text-cloud/65 sm:justify-self-end">Five selected projects across visual computing, imaging, operating systems, cognitive neuroscience, and product design.</p>
   </section>
 
   <section class="mt-10 sm:mt-14" aria-label="Projects">

@@ -5,9 +5,11 @@ export interface ProjectPreview {
   slug: string;
   title: string;
   summary: string;
-  cover: string;
+  cover?: string;
   coverAlt: string;
   coverPosition?: string;
+  coverFit?: 'cover' | 'contain';
+  coverBackground?: string;
   focus: string;
 }
 
@@ -25,8 +27,8 @@ const cardWidths = [
   'md:w-[34rem]',
   'md:w-[24rem]',
   'md:w-[20rem]',
-  'md:w-[32rem]',
-  'md:w-[25rem]',
+  'md:w-[36rem]',
+  'md:w-[36rem]',
   'md:w-[23rem]',
 ];
 
@@ -45,15 +47,24 @@ function ProjectRailCard({ project, index, duplicate = false }: ProjectRailCardP
       tabIndex={duplicate ? -1 : undefined}
       className={`group grid h-[29rem] w-[82vw] max-w-[22rem] shrink-0 snap-start grid-rows-[minmax(0,1fr)_auto] rounded-3xl outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-accent sm:h-[30rem] md:max-w-none ${cardWidths[index] ?? 'md:w-[25rem]'}`}
     >
-      <div className="relative min-h-0 overflow-hidden rounded-3xl border border-ink/10 bg-surface dark:border-cloud/10 dark:bg-cloud/5">
-        <img
-          src={project.cover}
-          alt={duplicate ? '' : project.coverAlt}
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover transition-transform duration-700 group-hover:scale-[1.025] group-focus-visible:scale-[1.025]"
-          style={{ objectPosition: project.coverPosition ?? 'center' }}
-          loading={duplicate || index > 1 ? 'lazy' : 'eager'}
-          draggable={false}
-        />
+      <div
+        className="relative min-h-0 overflow-hidden rounded-3xl border border-ink/10 bg-surface dark:border-cloud/10 dark:bg-cloud/5"
+        style={{ backgroundColor: project.coverBackground }}
+      >
+        {project.cover ? (
+          <img
+            src={project.cover}
+            alt={duplicate ? '' : project.coverAlt}
+            className={`pointer-events-none absolute inset-0 h-full w-full select-none transition-transform duration-700 ${project.coverFit === 'contain' ? 'object-contain' : 'object-cover group-hover:scale-[1.025] group-focus-visible:scale-[1.025]'}`}
+            style={{ objectPosition: project.coverPosition ?? 'center' }}
+            loading={duplicate || index > 1 ? 'lazy' : 'eager'}
+            draggable={false}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-end bg-mist p-6 dark:bg-cloud/5">
+            <span className="font-display text-[11px] uppercase tracking-[0.12em] text-ink/45 dark:text-cloud/45">Cover study pending</span>
+          </div>
+        )}
 
         <div className="pointer-events-none absolute inset-x-3 bottom-3 translate-y-3 rounded-xl bg-surface/95 p-4 opacity-0 shadow-[0_12px_35px_rgba(66,55,42,0.16)] backdrop-blur-md transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:bg-night/90">
           <p className="text-sm leading-6 text-ink/70 dark:text-cloud/70">{project.summary}</p>
@@ -135,7 +146,6 @@ export default function HomeProjectStage({ projects }: HomeProjectStageProps) {
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || event.button !== 0 || !railRef.current) return;
 
-    event.preventDefault();
     dragRef.current = {
       active: true,
       startX: event.clientX,
@@ -151,7 +161,10 @@ export default function HomeProjectStage({ projects }: HomeProjectStageProps) {
     if (!rail || !dragRef.current.active) return;
 
     const distance = event.clientX - dragRef.current.startX;
-    if (Math.abs(distance) > 4) dragRef.current.moved = true;
+    if (Math.abs(distance) > 4 && !dragRef.current.moved) {
+      dragRef.current.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     rail.scrollLeft = dragRef.current.startScroll - distance;
     normalizeRail(rail);
     if (dragRef.current.moved) event.preventDefault();
@@ -162,7 +175,7 @@ export default function HomeProjectStage({ projects }: HomeProjectStageProps) {
 
     suppressClickRef.current = dragRef.current.moved;
     dragRef.current.active = false;
-    if (event.currentTarget.hasPointerCapture(dragRef.current.pointerId)) {
+    if (dragRef.current.pointerId >= 0 && event.currentTarget.hasPointerCapture(dragRef.current.pointerId)) {
       event.currentTarget.releasePointerCapture(dragRef.current.pointerId);
     }
   };

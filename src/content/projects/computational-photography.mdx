@@ -1,35 +1,30 @@
 ---
 title: "Computational Photography"
-summary: "A selected set of imaging experiments, from classic reconstruction to generative workflows. Project selection and commentary are still in progress."
-status: draft
-tags: ["Computational photography", "Computer vision", "Coursework collection"]
-role: "TODO: confirm which experiments and contributions to feature"
+summary: "Six visual studies spanning color reconstruction, frequency-domain editing, morphing, mosaicing, diffusion, and generative animation."
+date: 2024-12-01
+period: "Fall 2024"
+status: archived
+tags: ["Computational photography", "Computer vision", "Generative imaging"]
+role: "Individual coursework: implementation, experiments, result analysis, and project write-ups"
 repository: "https://github.com/JJJasperl/CS280A-Project-Showcase"
-cover: "/images/projects/computational-photography.png"
-coverAlt: "A generative visual experiment combining human and animal forms"
+demo: "https://jjjasperl.github.io/CS280A-Project-Showcase/"
+cover: "/images/projects/covers/computational-photography.webp"
+coverAlt: "A softly illustrated apple-orange hybrid repeats across progressively blurred image planes, visualizing a Gaussian stack"
 coverPosition: "center"
+detailHero: "/images/projects/computational-photography/color-reconstruction.jpg"
+detailHeroAlt: "A restored color portrait reconstructed by aligning three historical glass-plate exposures"
 featured: true
 listed: true
 ---
 
-> **Project story in progress.** The final page will select a small number of experiments and explain the visual problem, method, and lesson from each one.
+## The project
 
-## Background / problem
+Six individual studies examined how images can be reconstructed, filtered, warped, stitched, and generated. The work moved from aligning historical color plates and building Gaussian stacks to panorama stitching and diffusion-based experiments.
 
-TODO: Select the experiments that best represent the course and explain what each image was trying to reconstruct, reveal, or transform.
+## My contribution
 
-## Constraints
+I implemented each assignment, selected source images, analyzed failures, and documented the results. The techniques included image pyramids, normalized cross-correlation, Laplacian blending, homographies, RANSAC, classifier-free guidance, and small conditioned UNets.
 
-TODO: Confirm the assignment boundaries, source-image permissions, compute constraints, and which results can be republished.
+## What stayed with me
 
-## Architecture and key decisions
-
-TODO: Organize the selected work as a visual sequence instead of reproducing the course repository.
-
-## Technical implementation
-
-TODO: Add concise, source-verified explanations for the algorithms and generative workflows used in the selected experiments.
-
-## Results / learnings
-
-TODO: Record the most useful technical and visual lesson from the collection.
+The best results came from matching the representation to the failure mode. Pyramids made large translations manageable, while robust feature matching separated geometric agreement from noisy correspondences.

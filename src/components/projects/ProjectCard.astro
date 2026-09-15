@@ -9,16 +9,16 @@ const { project } = Astro.props;
 const { data } = project;
 const slug = project.id.replace(/\.mdx$/, '');
 const projectYear = data.date?.getFullYear() ?? 'TBD';
-const isPlaceholderCover = data.cover.startsWith('/covers/');
+const displayCover = data.cover && !data.cover.startsWith('/covers/') ? data.cover : undefined;
 const visibleTags = data.tags.filter((tag) => !tag.startsWith('TODO'));
 ---
 
 <article class="group grid gap-5 border-t border-ink/15 py-7 first:border-t-0 dark:border-cloud/15 sm:grid-cols-[11rem_1fr_auto] sm:gap-8">
   <a class="block overflow-hidden rounded-sm border border-ink/10 bg-mist dark:border-cloud/10 dark:bg-cloud/5" href={`/projects/${slug}/`} aria-label={`Read ${data.title}`}>
-    {isPlaceholderCover ? (
+    {!displayCover ? (
       <span class="flex aspect-[16/10] h-full w-full items-end p-4 font-display text-[11px] uppercase tracking-wide text-ink/65 dark:text-cloud/55">Project image pending</span>
     ) : (
-      <img src={data.cover} alt={`Preview of ${data.title}`} class="aspect-[16/10] h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy" />
+      <img src={displayCover} alt={`Preview of ${data.title}`} class="aspect-[16/10] h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy" />
     )}
   </a>
   <div>

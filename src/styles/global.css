@@ -166,21 +166,41 @@
 
 @layer utilities {
   .prose-case {
-    @apply text-[1.0625rem] leading-8 text-ink/80 dark:text-cloud/80;
+    @apply text-base leading-7 text-ink/80 dark:text-cloud/80;
   }
 
   .prose-case h2 {
-    @apply mt-14 text-2xl font-medium tracking-[-0.04em] text-ink dark:text-cloud;
+    @apply mt-10 text-xl font-semibold tracking-[-0.025em] text-ink dark:text-cloud;
+  }
+
+  .prose-case > :first-child {
+    @apply mt-0;
   }
 
   .prose-case p,
   .prose-case ul,
   .prose-case ol {
-    @apply mt-5;
+    @apply mt-3;
   }
 
   .prose-case blockquote {
-    @apply my-8 border-l-2 border-accent pl-5 italic text-ink/70 dark:text-cloud/70;
+    @apply my-8 border-l border-accent pl-5 text-ink/70 dark:text-cloud/70;
+  }
+
+  .prose-case ul {
+    @apply list-disc pl-5;
+  }
+
+  .prose-case ol {
+    @apply list-decimal pl-5;
+  }
+
+  .prose-case li {
+    @apply mt-2 pl-1;
+  }
+
+  .prose-case strong {
+    @apply font-semibold text-ink dark:text-cloud;
   }
 
   .prose-case a {

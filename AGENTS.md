@@ -8,6 +8,7 @@ Before changing UI or content structure, read:
 
 1. `PRODUCT.md` for the audience and product goals.
 2. `DESIGN.md` for the visual system and interaction rules.
+3. `INTERACTION_BACKLOG.md` before adding animation or interactive components, so saved ideas are considered without turning the site into an effects showcase.
 
 ## Design workflow
 
@@ -36,4 +37,3 @@ For interface changes:
 - Check light and dark themes.
 - Check long titles, missing optional links, and content overflow.
 - Run `npm run check` and `npm run build` before handoff.
-

@@ -7,7 +7,7 @@ import TravelMap from '../components/home/TravelMap';
 import { travelPlaces } from '../data/travel';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const projectOrder = ['cs284a-final', 'computational-photography', 'runlink', 'orderly', 'meal-mate', 'interview-quest'];
+const projectOrder = ['cs284a-final', 'computational-photography', 'pintos', 'rlpfc-study', 'runlink'];
 const projects = (await getCollection('projects'))
   .filter((project) => project.data.listed)
   .sort((a, b) => projectOrder.indexOf(a.id.replace(/\.mdx$/, '')) - projectOrder.indexOf(b.id.replace(/\.mdx$/, '')))
@@ -18,6 +18,8 @@ const projects = (await getCollection('projects'))
     cover: project.data.cover,
     coverAlt: project.data.coverAlt ?? `Preview of ${project.data.title}`,
     coverPosition: project.data.coverPosition,
+    coverFit: project.data.coverFit,
+    coverBackground: project.data.coverBackground,
     focus: project.data.tags.filter((tag) => !tag.startsWith('TODO'))[0] ?? 'Project story',
   }));
 

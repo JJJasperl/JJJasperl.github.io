@@ -1,35 +1,31 @@
 ---
-title: "Lumen: Global Illumination in Unreal Engine"
-summary: "A real-time rendering study exploring global illumination in Unreal Engine. The full story and individual contribution notes are still being prepared."
-status: draft
-tags: ["Visual computing", "Real-time rendering", "Course project"]
-role: "TODO: confirm contribution and course-project collaborators"
+title: "Lumen-Inspired Global Illumination"
+summary: "A course research renderer that approximates real-time global illumination with signed distance fields, surface caches, and limited-bounce tracing."
+date: 2025-05-03
+period: "Spring 2025"
+status: shipped
+tags: ["Visual computing", "Real-time rendering", "Research renderer"]
+role: "Team research, experimental analysis, report co-authoring, project website, and presentation"
 repository: "https://github.com/JJJasperl/CS284A_Final_Project"
-cover: "/images/projects/lumen.png"
-coverAlt: "A rendered scene with illuminated rabbit models and reflective walls"
+demo: "https://jjjasperl.github.io/CS284A_Final_Project/final/"
+cover: "/images/projects/covers/lumen.webp"
+coverAlt: "Faceted rabbit inside a graphite lighting chamber, surrounded by terracotta wireframes and translucent red and blue light fields"
 coverPosition: "center"
+detailHero: "/images/projects/lumen/renderer-loop.webp"
+detailHeroAlt: "Animated Cornell box scene demonstrating indirect light around several rabbit models"
+detailHeroStill: "/images/projects/lumen/renderer-still.webp"
 featured: true
 listed: true
 ---
 
-> **Draft - not yet a factual project record.** Verify the project brief, rendering method, benchmark methodology, team attribution, and permission to use the presentation/recording before publication.
+## The project
 
-## Background / problem
+Our four-person team explored how ideas associated with Unreal Engine 5's Lumen could become an educational real-time renderer. The pipeline combined signed distance fields, card-based surface caches, cached radiance, and limited-bounce tracing to approximate indirect light.
 
-TODO: Introduce the visual-computing task and what a successful result looked like.
+## My contribution
 
-## Constraints
+I contributed to project direction, technical discussions, experiment analysis, the report and slides, the public project website, and the final presentation. Another teammate led the core renderer implementation.
 
-TODO: Describe rendering quality, runtime, hardware, course, or collaboration constraints without publishing private coursework material.
+## What stayed with me
 
-## Architecture and key decisions
-
-TODO: Explain the pipeline, data flow, and trade-offs in the rendering or simulation approach.
-
-## Technical implementation
-
-TODO: Use diagrams or original visuals where helpful; avoid copying project documentation verbatim.
-
-## Results / learnings
-
-TODO: Add a confirmed visual or performance result, plus the key lesson from the implementation.
+Changing the scene representation changed the cost of every later stage. The project reached roughly 10-20 FPS in its final scenes and was selected as one of five showcase winners from more than 60 Spring 2025 teams.

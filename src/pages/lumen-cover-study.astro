@@ -1,0 +1,26 @@
+---
+import LumenCoverStudy from '../components/projects/LumenCoverStudy';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Lumen Cover Study | Jasper Liu"
+  description="Two visual directions for presenting the Lumen-inspired global illumination project."
+>
+  <section class="max-w-3xl pb-10 pt-6 sm:pb-14 sm:pt-10">
+    <a href="/projects/" class="text-sm underline decoration-accent underline-offset-4 hover:decoration-2">Back to projects</a>
+    <h1 class="mt-8 text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">Lumen cover study</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-8 text-ink/65 dark:text-cloud/65">Two ways to let the engineering material lead. Both use verified media from the same project and keep the final project copy unchanged.</p>
+  </section>
+
+  <LumenCoverStudy client:load />
+
+  <aside class="mt-16 border-t border-ink/20 pt-7 dark:border-cloud/20" aria-labelledby="study-notes">
+    <h2 id="study-notes" class="text-2xl font-semibold tracking-[-0.03em]">What to compare</h2>
+    <div class="mt-5 grid gap-6 text-ink/65 dark:text-cloud/65 sm:grid-cols-3">
+      <p>Does the cover immediately read as a graphics project?</p>
+      <p>Does the interaction explain something, rather than only adding motion?</p>
+      <p>Can the direction extend to the other projects without making them look identical?</p>
+    </div>
+  </aside>
+</BaseLayout>

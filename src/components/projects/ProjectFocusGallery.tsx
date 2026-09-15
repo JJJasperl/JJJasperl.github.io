@@ -18,7 +18,8 @@ const layoutClasses = [
   'lg:col-span-7 lg:row-span-2 lg:min-h-[44rem]',
   'lg:col-span-5 lg:min-h-[21.5rem]',
   'lg:col-span-5 lg:min-h-[21.5rem]',
-  'lg:col-span-12 lg:min-h-[25rem]',
+  'lg:col-span-6 lg:min-h-[38rem]',
+  'lg:col-span-6 lg:min-h-[38rem]',
 ];
 
 export default function ProjectFocusGallery({ projects }: ProjectFocusGalleryProps) {
@@ -44,20 +45,33 @@ export default function ProjectFocusGallery({ projects }: ProjectFocusGalleryPro
             animate={{ scale: isActive && !prefersReducedMotion ? 1.012 : 1 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="relative min-h-0 overflow-hidden bg-mist dark:bg-cloud/5">
-              <motion.img
-                src={project.cover}
-                alt={project.coverAlt}
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{ objectPosition: project.coverPosition ?? 'center' }}
-                loading={index < 2 ? 'eager' : 'lazy'}
-                animate={{
-                  opacity: isQuiet ? 0.58 : 1,
-                  filter: isQuiet ? 'saturate(0.68) blur(1px)' : 'saturate(1) blur(0px)',
-                  scale: isActive && !prefersReducedMotion ? 1.018 : 1,
-                }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: 'easeOut' }}
-              />
+            <div
+              className="relative min-h-0 overflow-hidden bg-mist dark:bg-cloud/5"
+              style={{ backgroundColor: project.coverBackground }}
+            >
+              {project.cover ? (
+                <motion.img
+                  src={project.cover}
+                  alt={project.coverAlt}
+                  className={`absolute inset-0 h-full w-full ${project.coverFit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                  style={{ objectPosition: project.coverPosition ?? 'center' }}
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  animate={{
+                    opacity: isQuiet ? 0.58 : 1,
+                    filter: isQuiet ? 'saturate(0.68) blur(1px)' : 'saturate(1) blur(0px)',
+                    scale: project.coverFit !== 'contain' && isActive && !prefersReducedMotion ? 1.018 : 1,
+                  }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: 'easeOut' }}
+                />
+              ) : (
+                <motion.div
+                  className="absolute inset-0 flex items-end bg-mist p-6 dark:bg-cloud/5"
+                  animate={{ opacity: isQuiet ? 0.58 : 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: 'easeOut' }}
+                >
+                  <span className="font-display text-[11px] uppercase tracking-[0.12em] text-ink/45 dark:text-cloud/45">Cover study pending</span>
+                </motion.div>
+              )}
               <span className="absolute left-5 top-5 rounded-full bg-surface/90 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.14em] text-ink backdrop-blur-sm dark:bg-night/80 dark:text-cloud">
                 {project.focus}
               </span>
