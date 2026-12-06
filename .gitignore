@@ -4,5 +4,9 @@ dist/
 .pnpm-store/
 .codex-tmp/
 .impeccable/review/
+.places-preview/
 tmp/
 .DS_Store
+.env
+.env.*
+!.env.example

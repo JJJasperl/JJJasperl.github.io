@@ -83,8 +83,16 @@ Typography creates hierarchy before borders or containers are added.
 
 - Places eventually use real travel photographs, a location, a year, and a short caption.
 - Never show real-time location or infer a place from image metadata.
-- Use a flat, draggable dotted atlas with restrained zoom rather than a heavyweight 3D globe.
-- Until public locations are approved, show the atlas with an honest empty state and no invented markers.
+- The homepage retains its lightweight dotted atlas; its link and the main navigation open `/places/`.
+- The Places page uses a fixed Google street map without a map-type selector. Keep the Google basemap light in both site themes to preserve the approved cartography; surrounding controls follow the site theme.
+- Center the Places heading and map in a `max-w-5xl` column. On tablet and desktop, aim for a 4:3 map canvas within viewport-based height limits of 62–67svh and absolute limits of 24–48rem. Keep a single toolbar above the map. Use the standard arrow cursor over the basemap, including while dragging. Desktop wheel zoom follows scroll distance and eases continuously around the pointer. Embedded touch interaction keeps two-finger gestures so visitors can scroll the page.
+- Full-screen mode fills the browser viewport, preserves the map instance, locks background scrolling, and exits with Escape or its visible button. When a photo viewer is open, fit its travel area to the new viewport.
+- Preserve provider attribution and accessible keyboard controls. Do not hide legal notices or internal Google elements with CSS.
+- Cluster photo pins by screen distance. Show one representative cover with a small count while clustered, then reveal individual photos as space opens up. Keep the chosen cover stable for the same group.
+- Open the displayed photo's album directly from a photo pin, including a clustered cover. Move and zoom together in a short, interruptible transition that fits the trip beside or above the viewer. Leave room around the pins and move directly to the final view for reduced motion. For mixed clusters, make zooming in available from the album.
+- Use a fixed viewer along the right edge of wide maps or along the bottom of narrow maps. Center the full photo at its original ratio and keep the filmstrip and its arrows in place when the photo changes. Highlight the current photo on the map, including at shared coordinates. Pan when the marker would otherwise be hidden. Refit the trip if the previous and current stops cannot fit at the current zoom. Show reflections only for photos whose place has one.
+- The local preview uses capture coordinates for selected geotagged photos. When viewing a photo without GPS at a known destination, use the destination pin and label its position approximate. Keep preview data and photos out of production builds. Use stripped copies by default and serve an unchanged original locally when Jasper requests it.
+- Until public locations are approved, only explicitly labeled sample locations may appear on the preview. Do not invent personal memories or photographs.
 
 ### Interests and practices
 

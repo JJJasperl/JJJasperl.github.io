@@ -5,7 +5,7 @@ const currentPath = Astro.url.pathname;
 const homeAnchor = (anchor: string) => currentPath === '/' ? anchor : `/${anchor}`;
 const links = [
   { href: '/projects/', label: 'Projects', active: currentPath.startsWith('/projects') },
-  { href: homeAnchor('#places'), label: 'Places', active: false },
+  { href: '/places/', label: 'Places', active: currentPath.startsWith('/places') },
   { href: homeAnchor('#about'), label: 'About', active: false },
 ];
 ---

@@ -62,6 +62,185 @@
 }
 
 @layer components {
+  .places-map-shell {
+    @apply overflow-hidden rounded-3xl border border-ink/15 bg-surface dark:border-cloud/15 dark:bg-night;
+  }
+
+  .places-toolbar {
+    @apply flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4;
+  }
+
+  .places-control {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium text-ink hover:bg-ink/10 disabled:cursor-wait disabled:opacity-50 dark:text-cloud dark:hover:bg-cloud/10;
+  }
+
+  .places-map-stage {
+    position: relative;
+    min-height: clamp(24rem, 62svh, 48rem);
+    container-type: inline-size;
+    @apply bg-mist;
+  }
+
+  @media (min-width: 48rem) {
+    .places-map-shell:not(.is-expanded) .places-map-stage {
+      width: 100%;
+      min-width: 0;
+      max-height: clamp(24rem, 67svh, 48rem);
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .places-map-content {
+    @apply grid min-w-0;
+  }
+
+  .places-journal {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: min(23rem, 44%);
+    height: min(27.5rem, calc(100% - 74px));
+    @apply flex min-w-0 flex-col overflow-hidden rounded-xl border border-ink/15 bg-surface shadow-lg dark:border-cloud/20 dark:bg-night;
+  }
+
+  .places-journal-heading {
+    @apply flex min-h-11 shrink-0 items-center justify-between gap-2 pl-4 pr-1;
+  }
+
+  .places-album {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+
+  .places-journal-media {
+    @apply min-h-0 flex-1 bg-mist/70 dark:bg-cloud/5;
+  }
+
+  .places-journal-cover {
+    @apply block h-full w-full object-contain;
+  }
+
+  .places-album-caption {
+    max-height: clamp(2.75rem, 28%, 4.5rem);
+    @apply flex shrink-0 items-start gap-2 overflow-y-auto overscroll-contain pl-4 pr-1 text-sm leading-5;
+    scrollbar-width: thin;
+  }
+
+  .places-album-controls {
+    @apply grid shrink-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center border-t border-ink/10 dark:border-cloud/10;
+  }
+
+  .places-album-arrow {
+    @apply grid min-h-11 min-w-11 place-items-center rounded-lg text-ink hover:bg-ink/10 dark:text-cloud dark:hover:bg-cloud/10;
+  }
+
+  .places-album-arrow::before {
+    content: '';
+    @apply h-2 w-2 rotate-45 border-b-2 border-l-2 border-current;
+  }
+
+  .places-album-arrow.is-next::before {
+    rotate: 180deg;
+  }
+
+  .places-filmstrip {
+    @apply flex gap-1 overflow-x-auto overscroll-x-contain px-1 py-2;
+    scrollbar-width: none;
+  }
+
+  .places-filmstrip-photo {
+    @apply h-11 w-11 shrink-0 overflow-hidden rounded-md border-2 border-transparent p-0.5 opacity-75 hover:opacity-100;
+  }
+
+  .places-filmstrip-photo[aria-pressed='true'] {
+    @apply border-accent opacity-100;
+  }
+
+  .places-filmstrip-photo img {
+    @apply block h-full w-full rounded-sm object-cover;
+  }
+
+  @container (width < 640px) {
+    .places-journal {
+      inset: auto 12px 44px;
+      width: auto;
+      height: min(19rem, max(50%, calc(100% - 204px)));
+    }
+  }
+
+  .places-google-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    color-scheme: light;
+    @apply text-ink;
+  }
+
+  .places-map-message {
+    @apply absolute inset-0 flex flex-col items-center justify-center bg-mist p-6 text-center text-ink;
+  }
+
+  .places-map-message .places-control {
+    @apply dark:text-ink dark:hover:bg-ink/10;
+  }
+
+  .places-map-caption {
+    @apply flex flex-wrap justify-between gap-2 px-5 py-3 text-xs leading-5 text-ink/70 dark:text-cloud/70;
+  }
+
+  .places-pin {
+    @apply block h-7 w-7 rounded-full border-4 border-surface bg-accent;
+  }
+
+  .places-pin-photo {
+    @apply relative h-12 w-12 border-surface bg-accent shadow-md;
+  }
+
+  .places-pin-photo img {
+    @apply block h-full w-full rounded-full object-cover;
+  }
+
+  .places-pin-photo.is-current-photo {
+    @apply scale-110 ring-2 ring-ink ring-offset-2 ring-offset-surface;
+  }
+
+  .places-pin-count {
+    @apply absolute -bottom-1 -right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border border-surface bg-ink px-1 font-sans text-xs font-semibold leading-none text-cloud;
+  }
+
+  .places-cluster {
+    @apply block rounded-full border-4 border-surface bg-ink px-4 py-3 font-sans text-sm font-semibold text-cloud;
+  }
+
+  .places-sample-note {
+    @apply absolute left-4 right-4 top-4 max-w-sm rounded-xl bg-surface p-4 text-ink dark:bg-night dark:text-cloud;
+  }
+
+  main:has(.places-map-shell.is-expanded) { z-index: 60; }
+
+  .places-map-shell.is-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .places-map-shell.is-expanded .places-map-content {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .places-map-shell.is-expanded .places-map-stage {
+    height: auto;
+    min-height: 16rem;
+  }
+
   .project-marquee-viewport {
     cursor: grab;
     overflow-x: auto;

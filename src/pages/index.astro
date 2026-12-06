@@ -69,6 +69,7 @@ const darkMapSource = createMapSource({ ocean: '#263238', land: '#c8bead', marke
   <section id="places" class="scroll-mt-24 pt-24 sm:pt-36" aria-labelledby="places-title">
     <h2 id="places-title" class="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Places</h2>
     <p class="mt-4 max-w-xl leading-7 text-ink/70 dark:text-cloud/70">A draggable atlas for selected cities, countries, photographs, and short memories.</p>
+    <a href="/places/" class="mt-4 inline-flex min-h-11 items-center border-b-2 border-accent font-medium">Explore the map</a>
     <div class="mt-9">
       <TravelMap client:only="react" lightMapSource={lightMapSource} darkMapSource={darkMapSource}>
         <div slot="fallback" class="flex min-h-[23rem] items-end rounded-3xl bg-mist p-6 dark:bg-cloud/5 sm:min-h-[32rem] sm:p-8">
